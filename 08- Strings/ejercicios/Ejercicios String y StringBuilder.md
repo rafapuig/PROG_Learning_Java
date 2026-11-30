@@ -49,10 +49,10 @@ No se deben contar los espacios, los números ni los signos de puntuación.
 Ejemplo:
 
 ```text
-Enter a sentence: Hello Java 26!
+Introduce una frase: Hola Java 26!
 
-Vowels: 5
-Consonants: 5
+Vocales: 4
+Consonantes: 4
 ```
 
 ## Ejercicio 5. Invertir una cadena
@@ -62,9 +62,9 @@ Solicitar una cadena y mostrarla en orden inverso.
 Ejemplo:
 
 ```text
-Enter a text: Programming
+Introduce un texto: Programacion
 
-Reversed text: gnimmargorP
+Texto invertido: noicamargorP
 ```
 
 Resolver el ejercicio de dos formas:
@@ -194,9 +194,9 @@ Mostrar si la contraseña es válida o no.
 Ejemplo:
 
 ```text
-Enter a password: Java2026
+Introduce una constraseña: Java2026
 
-Valid password
+Contraseña valida
 ```
 
 Para resolverlo, recorrer la cadena y utilizar variables booleanas que indiquen si se ha encontrado cada tipo de carácter.

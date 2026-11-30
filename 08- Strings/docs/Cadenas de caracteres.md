@@ -1,4 +1,4 @@
-# Unidad didáctica: Cadenas de caracteres en y formato de textos en Java
+# Tema 8: Cadenas de caracteres en y formato de textos en Java
 
 ## 1. Introducción
 
@@ -408,8 +408,8 @@ IO.println(text.indexOf("Python"));
 Resultado:
 
 ```text
-5
-9
+2
+10
 -1
 ```
 

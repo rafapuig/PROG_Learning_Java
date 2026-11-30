@@ -7,9 +7,9 @@ Solicitar al usuario una cadena de caracteres y mostrar su longitud.
 Ejemplo:
 
 ```text
-Enter a text: Programming
+Introduce un texto: Programación
 
-Length: 11
+Longitud: 12
 ```
 
 ## Ejercicio 2. Primera y última letra
@@ -21,10 +21,10 @@ Si la palabra está vacía, mostrar un mensaje indicando que no se puede realiza
 Ejemplo:
 
 ```text
-Enter a word: Java
+Introduce una palabra: Java
 
-First character: J
-Last character: a
+Primer caracter: J
+Ultimo caracter: a
 ```
 
 ## Ejercicio 3. Contar una letra
@@ -34,10 +34,10 @@ Solicitar una frase y una letra. Contar cuántas veces aparece esa letra en la f
 Ejemplo:
 
 ```text
-Enter a sentence: Programming is interesting
-Enter a character: i
+Introduce una frase: Programar es interesante
+Introduce un caracter: a
 
-Occurrences: 3
+Ocurrencias: 3
 ```
 
 ## Ejercicio 4. Contar vocales y consonantes

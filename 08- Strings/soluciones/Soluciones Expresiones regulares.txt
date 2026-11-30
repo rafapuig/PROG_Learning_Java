@@ -1,0 +1,404 @@
+// ============================================================
+// EJERCICIO 1. Comprobar si una cadena contiene solo dígitos
+// ============================================================
+
+String text = IO.readln("Introduce una cadena: ");
+
+if (text.matches("\\d+")) {
+IO.println("La cadena contiene únicamente dígitos.");
+} else {
+IO.println("La cadena contiene otros caracteres.");
+}
+
+
+// ============================================================
+// EJERCICIO 2. Validar una matrícula española
+// ============================================================
+
+String plate = IO.readln("Introduce una matrícula: ");
+
+if (plate.matches("\\d{4}[BCDFGHJKLMNPRSTVWXYZ]{3}")) {
+IO.println("La matrícula tiene un formato válido.");
+} else {
+IO.println("La matrícula no tiene un formato válido.");
+}
+
+
+// ============================================================
+// EJERCICIO 3. Validar una contraseña
+// Al menos 8 caracteres y un dígito
+// ============================================================
+
+String password = IO.readln("Introduce una contraseña: ");
+
+if (password.matches("(?=.*\\d).{8,}")) {
+IO.println("La contraseña es válida.");
+} else {
+IO.println("La contraseña no es válida.");
+}
+
+
+// ============================================================
+// EJERCICIO 4. Comprobar un número entero de entre 1 y 5 cifras
+// ============================================================
+
+String number = IO.readln("Introduce un número entero: ");
+
+if (number.matches("\\d{1,5}")) {
+IO.println("Formato correcto.");
+} else {
+IO.println("Formato incorrecto.");
+}
+
+
+// ============================================================
+// EJERCICIO 5. Eliminar espacios al principio y al final
+// y sustituir varios espacios consecutivos por uno
+// ============================================================
+
+String sentence = IO.readln("Introduce una frase: ");
+
+sentence = sentence.trim();
+sentence = sentence.replaceAll("\\s+", " ");
+
+IO.println(sentence);
+
+
+// ============================================================
+// EJERCICIO 6. Separar una lista de palabras
+// ============================================================
+
+String words = IO.readln("Introduce varias palabras separadas por comas: ");
+
+String[] parts = words.split("\\s*,\\s*");
+
+for (int i = 0; i < parts.length; i++) {
+IO.println(parts[i]);
+}
+
+
+// ============================================================
+// EJERCICIO 7. Extraer los números de una frase
+// ============================================================
+
+String phrase = "Tengo 25 años, 2 hermanos y 150 euros.";
+
+String[] tokens = phrase.split("\\s+");
+
+for (int i = 0; i < tokens.length; i++) {
+String token = tokens[i].replaceAll("\\D", "");
+
+    if (!token.isEmpty()) {
+        IO.println(token);
+    }
+}
+
+
+// ============================================================
+// EJERCICIO 8. Sustituir todas las vocales por *
+// ============================================================
+
+String text = IO.readln("Introduce un texto: ");
+
+String result = text.replaceAll("[aeiouAEIOU]", "*");
+
+IO.println(result);
+
+
+// ============================================================
+// EJERCICIO 9. Sustituir varias secuencias de espacios
+// por un único guion
+// ============================================================
+
+String text = IO.readln("Introduce una frase: ");
+
+String result = text.trim().replaceAll("\\s+", "-");
+
+IO.println(result);
+
+
+// ============================================================
+// EJERCICIO 10. Validar una dirección de correo electrónico
+// ============================================================
+
+String email = IO.readln("Introduce un correo electrónico: ");
+
+if (email.matches("[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}")) {
+IO.println("El correo tiene un formato válido.");
+} else {
+IO.println("El correo no tiene un formato válido.");
+}
+
+
+// ============================================================
+// EJERCICIO 11. Encontrar palabras que empiezan por mayúscula
+// ============================================================
+
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+
+String sentence = "Pedro vive en Valencia y trabaja con María.";
+
+Pattern pattern = Pattern.compile("\\b[A-Z][a-zA-Z]*\\b");
+Matcher matcher = pattern.matcher(sentence);
+
+while (matcher.find()) {
+IO.println(matcher.group());
+}
+
+
+// ============================================================
+// EJERCICIO 12. Encontrar todas las apariciones de una palabra
+// ============================================================
+
+String sentence = "Java es un lenguaje. Aprender Java es interesante.";
+String searched = "Java";
+
+Pattern pattern = Pattern.compile("\\b" + Pattern.quote(searched) + "\\b");
+Matcher matcher = pattern.matcher(sentence);
+
+while (matcher.find()) {
+IO.println("Encontrada en la posición " + matcher.start());
+}
+
+
+// ============================================================
+// EJERCICIO 13. Encontrar palabras con dos vocales consecutivas
+// ============================================================
+
+String sentence = "El cielo tiene muchas nubes y el aire está limpio.";
+
+Pattern pattern = Pattern.compile("\\b[a-zA-Z]*[aeiouAEIOU]{2}[a-zA-Z]*\\b");
+Matcher matcher = pattern.matcher(sentence);
+
+while (matcher.find()) {
+IO.println(matcher.group());
+}
+
+
+// ============================================================
+// EJERCICIO 14. Extraer números de una cadena utilizando Matcher
+// ============================================================
+
+String text = "Hay 15 alumnos, 3 profesores y 120 ejercicios.";
+
+Pattern pattern = Pattern.compile("\\d+");
+Matcher matcher = pattern.matcher(text);
+
+while (matcher.find()) {
+IO.println("Número: " + matcher.group());
+IO.println("Posición inicial: " + matcher.start());
+IO.println("Posición final: " + matcher.end());
+}
+
+
+// ============================================================
+// EJERCICIO 15. Sustituir números por [NÚMERO]
+// ============================================================
+
+String text = "Tengo 25 años y llevo 3 libros.";
+
+Pattern pattern = Pattern.compile("\\d+");
+Matcher matcher = pattern.matcher(text);
+
+String result = matcher.replaceAll("[NÚMERO]");
+
+IO.println(result);
+
+
+// ============================================================
+// EJERCICIO 16. Comprobar si una cadena comienza por una palabra
+// ============================================================
+
+String sentence = IO.readln("Introduce una frase: ");
+
+Pattern pattern = Pattern.compile("^Hola\\b");
+Matcher matcher = pattern.matcher(sentence);
+
+if (matcher.find()) {
+IO.println("La frase comienza por Hola.");
+} else {
+IO.println("La frase no comienza por Hola.");
+}
+
+
+// ============================================================
+// EJERCICIO 17. Procesar registros de alumnos
+// Formato: nombre:nota;nombre:nota;...
+// ============================================================
+
+String data = "Ana:8.5;Luis:6;Marta:9.25;Pedro:7";
+
+Pattern pattern = Pattern.compile("([a-zA-Z]+):(\\d+(?:\\.\\d+)?)");
+Matcher matcher = pattern.matcher(data);
+
+while (matcher.find()) {
+String name = matcher.group(1);
+double grade = Double.parseDouble(matcher.group(2));
+
+    IO.println("Alumno: " + name);
+    IO.println("Nota: " + grade);
+    IO.println();
+}
+
+
+// ============================================================
+// EJERCICIO 18. Ocultar datos personales
+// ============================================================
+
+String text = """
+Teléfono: 612345678
+Código postal: 46001
+Correo: alumno@ejemplo.com
+""";
+
+text = text.replaceAll("\\b\\d{9}\\b", "*********");
+text = text.replaceAll("\\b\\d{5}\\b", "*****");
+text = text.replaceAll("[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}", "[CORREO]");
+
+IO.println(text);
+
+
+// ============================================================
+// EJERCICIO 19. Analizar registros de un archivo de log
+// ============================================================
+
+String logs = """
+[2026-11-25 10:15:30] INFO: Aplicación iniciada
+[2026-11-25 10:16:02] ERROR: No se pudo abrir el archivo
+[2026-11-25 10:17:45] WARNING: Espacio insuficiente
+""";
+
+Pattern pattern = Pattern.compile(
+"(?m)^\\[(\\d{4}-\\d{2}-\\d{2}) (\\d{2}:\\d{2}:\\d{2})\\] ([A-Z]+): (.*)$"
+);
+
+Matcher matcher = pattern.matcher(logs);
+
+while (matcher.find()) {
+String date = matcher.group(1);
+String time = matcher.group(2);
+String level = matcher.group(3);
+String message = matcher.group(4);
+
+    IO.println("Fecha: " + date);
+    IO.println("Hora: " + time);
+    IO.println("Nivel: " + level);
+    IO.println("Mensaje: " + message);
+    IO.println();
+}
+
+
+// ============================================================
+// EJERCICIO 20. Validar una contraseña avanzada
+// Al menos 8 caracteres, una mayúscula, una minúscula
+// y un dígito
+// ============================================================
+
+String password = IO.readln("Introduce una contraseña: ");
+
+boolean validLength = password.length() >= 8;
+boolean hasUppercase = password.matches(".*[A-Z].*");
+boolean hasLowercase = password.matches(".*[a-z].*");
+boolean hasDigit = password.matches(".*\\d.*");
+
+if (validLength && hasUppercase && hasLowercase && hasDigit) {
+IO.println("La contraseña cumple todos los requisitos.");
+} else {
+IO.println("La contraseña no cumple los requisitos.");
+}
+
+
+// ============================================================
+// RETO 1. Normalizar un texto
+// Eliminar espacios sobrantes y convertirlo a minúsculas
+// ============================================================
+
+String text = IO.readln("Introduce un texto: ");
+
+text = text.trim();
+text = text.replaceAll("\\s+", " ");
+text = text.toLowerCase();
+
+IO.println(text);
+
+
+// ============================================================
+// RETO 2. Extraer importes de una cadena
+// Formatos: 25,50 € ; 1.250,75 € ; 10.5 €
+// ============================================================
+
+String text = "Productos: 25,50 €, 1.250,75 € y 10.5 €.";
+
+Pattern pattern = Pattern.compile(
+"\\b\\d+(?:\\.\\d{3})*(?:[,.]\\d{1,2})?\\s*€"
+);
+
+Matcher matcher = pattern.matcher(text);
+
+while (matcher.find()) {
+IO.println("Importe: " + matcher.group());
+}
+
+
+// ============================================================
+// RETO 3. Buscar una palabra ignorando mayúsculas y minúsculas
+// y respetando los límites de palabra
+// ============================================================
+
+String text = "Java es interesante. Me gusta aprender JAVA.";
+String searched = "java";
+
+Pattern pattern = Pattern.compile(
+"\\b" + Pattern.quote(searched) + "\\b",
+Pattern.CASE_INSENSITIVE
+);
+
+Matcher matcher = pattern.matcher(text);
+
+while (matcher.find()) {
+IO.println("Encontrada: " + matcher.group());
+IO.println("Posición: " + matcher.start());
+}
+
+
+// ============================================================
+// RETO 4. Analizar una operación matemática sencilla
+// ============================================================
+
+String operation = IO.readln("Introduce una operación: ");
+
+Pattern pattern = Pattern.compile(
+"\\s*(\\d+(?:\\.\\d+)?)\\s*([+*/-])\\s*(\\d+(?:\\.\\d+)?)\\s*"
+);
+
+Matcher matcher = pattern.matcher(operation);
+
+if (matcher.matches()) {
+double first = Double.parseDouble(matcher.group(1));
+String operator = matcher.group(2);
+double second = Double.parseDouble(matcher.group(3));
+
+    double result = 0;
+    boolean valid = true;
+
+    switch (operator) {
+        case "+" -> result = first + second;
+        case "-" -> result = first - second;
+        case "*" -> result = first * second;
+        case "/" -> {
+            if (second != 0) {
+                result = first / second;
+            } else {
+                IO.println("No se puede dividir entre cero.");
+                valid = false;
+            }
+        }
+    }
+
+    if (valid) {
+        IO.println("Resultado: " + result);
+    }
+} else {
+IO.println("La operación no tiene un formato válido.");
+}

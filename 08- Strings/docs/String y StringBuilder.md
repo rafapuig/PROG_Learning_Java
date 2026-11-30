@@ -1,5 +1,3 @@
-# Tema 8: Cadenas de caracteres en y formato de textos en Java
-
 ## 1. Introducción
 
 Hasta ahora hemos trabajado con datos de distintos tipos, como números, valores booleanos y arrays. Sin embargo, existe otro tipo de información que utilizamos constantemente en nuestros programas: el texto.
@@ -80,7 +78,7 @@ También podemos concatenar cadenas con valores de otros tipos.
 ```java
 int age = 25;
 
-String message = "I am " + age + " years old";
+String message = "Tengo " + age + " años";
 
 IO.println(message);
 ```
@@ -88,7 +86,7 @@ IO.println(message);
 Resultado:
 
 ```text
-I am 25 years old
+Tengo 25 años
 ```
 
 Cuando se utiliza `+` con una cadena, los demás valores se convierten automáticamente a texto.
@@ -96,18 +94,18 @@ Cuando se utiliza `+` con una cadena, los demás valores se convierten automáti
 Hay que tener cuidado con el orden de las operaciones:
 
 ```java
-IO.println("Result: " + 5 + 3);
-IO.println("Result: " + (5 + 3));
+IO.println("Resultado: " + 5 + 3);
+IO.println("Resultado: " + (5 + 3));
 ```
 
 Resultado:
 
 ```text
-Result: 53
-Result: 8
+Resultado: 53
+Resultado: 8
 ```
 
-En el primer caso, la concatenación se realiza de izquierda a derecha. Primero se concatena `"Result: "` con `5`, obteniendo una cadena. Después se concatena el `3`.
+En el primer caso, la concatenación se realiza de izquierda a derecha. Primero se concatena `"Resultado: "` con `5`, obteniendo una cadena. Después se concatena el `3`.
 
 En el segundo caso, los paréntesis hacen que primero se realice la suma numérica.
 
@@ -188,7 +186,58 @@ Resultado:
 0
 ```
 
-### 4.2. Obtener un carácter: charAt()
+### 4.2. Comprobar si una cadena está vacía: isEmpty() e isBlank()
+
+El método `isEmpty()` devuelve `true` si la cadena no contiene ningún carácter, es decir, si su longitud es cero.
+
+```java
+String text = "";
+
+IO.println(text.isEmpty());
+```
+
+Resultado:
+
+```text
+true
+```
+
+El método `isBlank()` devuelve `true` si la cadena está vacía o contiene únicamente espacios en blanco.
+
+```java
+String first = "";
+String second = "   ";
+String third = "Hola";
+
+IO.println(first.isBlank());
+IO.println(second.isBlank());
+IO.println(third.isBlank());
+```
+
+Resultado:
+
+```text
+true
+true
+false
+```
+
+Observa la diferencia:
+
+- `isEmpty()` comprueba si la longitud es cero.
+- `isBlank()` también considera vacías las cadenas que contienen únicamente espacios en blanco.
+
+Ninguno de estos métodos puede utilizarse si la variable contiene `null`. Si existe esa posibilidad, debemos comprobarlo primero.
+
+```java
+String text = null;
+
+if (text != null && text.isEmpty()) {
+    IO.println("La cadena está vacía");
+}
+```
+
+### 4.3. Obtener un carácter: charAt()
 
 El método `charAt()` permite obtener el carácter situado en una posición determinada.
 
@@ -221,7 +270,7 @@ IO.println(text.charAt(4)); // Error
 
 Las posiciones válidas van desde `0` hasta `text.length() - 1`.
 
-### 4.3. Recorrer una cadena con un bucle
+### 4.4. Recorrer una cadena con un bucle
 
 Podemos utilizar un bucle para procesar cada uno de los caracteres de una cadena.
 
@@ -247,13 +296,13 @@ for (int i = 0; i < text.length(); i++) {
     }
 }
 
-IO.println("Number of m: " + count);
+IO.println("Número de m: " + count);
 ```
 
 Resultado:
 
 ```text
-Number of m: 2
+Número de m: 2
 ```
 
 ## 5. Comparación de cadenas
@@ -271,14 +320,14 @@ String first = "Java";
 String second = "Java";
 
 if (first.equals(second)) {
-    IO.println("The strings are equal");
+    IO.println("Las cadenas son iguales");
 }
 ```
 
 El resultado será:
 
 ```text
-The strings are equal
+Las cadenas son iguales
 ```
 
 La comparación distingue entre mayúsculas y minúsculas:
@@ -369,6 +418,40 @@ Los valores concretos negativos o positivos no tienen por qué ser siempre `-1` 
 
 Esta operación distingue entre mayúsculas y minúsculas.
 
+También existe `compareToIgnoreCase()`, que realiza la misma comparación sin distinguir entre mayúsculas y minúsculas.
+
+```java
+String first = "Java";
+String second = "JAVA";
+
+IO.println(first.compareToIgnoreCase(second));
+```
+
+Resultado:
+
+```text
+0
+```
+
+### 5.5. Comparar con otras secuencias de caracteres: contentEquals()
+
+El método `contentEquals()` permite comprobar si una cadena contiene los mismos caracteres que otra secuencia de caracteres.
+
+Por ejemplo, podemos comparar un `String` con un `StringBuilder`:
+
+```java
+String text = "Java";
+StringBuilder builder = new StringBuilder("Java");
+
+IO.println(text.contentEquals(builder));
+```
+
+Resultado:
+
+```text
+true
+```
+
 ## 6. Buscar información en una cadena
 
 Java proporciona diferentes operaciones para buscar caracteres o fragmentos de texto.
@@ -431,7 +514,41 @@ Resultado:
 3
 ```
 
-### 6.3. Comprobar el principio y el final: startsWith() y endsWith()
+### 6.3. Buscar la última aparición: lastIndexOf()
+
+El método `lastIndexOf()` devuelve la posición de la última aparición de un carácter o fragmento de texto.
+
+```java
+String text = "banana";
+
+IO.println(text.lastIndexOf('a'));
+IO.println(text.lastIndexOf("na"));
+```
+
+Resultado:
+
+```text
+5
+4
+```
+
+También podemos indicar una posición desde la que comenzar la búsqueda hacia atrás.
+
+```java
+String text = "banana";
+
+IO.println(text.lastIndexOf('a', 3));
+```
+
+Resultado:
+
+```text
+3
+```
+
+Si el elemento buscado no aparece, devuelve `-1`, igual que `indexOf()`.
+
+### 6.4. Comprobar el principio y el final: startsWith() y endsWith()
 
 El método `startsWith()` comprueba si una cadena comienza por un determinado texto.
 
@@ -453,7 +570,9 @@ true
 
 Estas operaciones resultan útiles, por ejemplo, para comprobar extensiones de archivos o prefijos de identificadores.
 
-## 7. Extraer partes de una cadena: substring()
+## 7. Extraer partes de una cadena
+
+### 7.1. Extraer una parte: substring()
 
 El método `substring()` permite obtener una parte de una cadena.
 
@@ -490,18 +609,40 @@ int position = email.indexOf('@');
 String user = email.substring(0, position);
 String domain = email.substring(position + 1);
 
-IO.println("User: " + user);
-IO.println("Domain: " + domain);
+IO.println("Usuario: " + user);
+IO.println("Dominio: " + domain);
 ```
 
 Resultado:
 
 ```text
-User: alice
-Domain: example.com
+Usuario: alice
+Dominio: example.com
 ```
 
 Hay que asegurarse de que las posiciones utilizadas sean válidas. De lo contrario, se producirá un error.
+
+### 7.2. Obtener una secuencia de caracteres: subSequence()
+
+El método `subSequence()` permite obtener una parte de una cadena, de forma similar a `substring()`.
+
+Recibe una posición inicial y otra final, que no se incluye.
+
+```java
+String text = "Programming";
+
+CharSequence part = text.subSequence(0, 4);
+
+IO.println(part);
+```
+
+Resultado:
+
+```text
+Prog
+```
+
+Para los usos habituales, `substring()` y `subSequence()` permiten obtener el mismo fragmento de texto.
 
 ## 8. Transformar cadenas
 
@@ -560,6 +701,25 @@ Ambos métodos eliminan los espacios exteriores habituales.
 
 Ninguno de los dos elimina los espacios que aparecen entre palabras.
 
+También disponemos de dos variantes para eliminar los espacios de un solo extremo:
+
+- `stripLeading()`: elimina los espacios en blanco del principio.
+- `stripTrailing()`: elimina los espacios en blanco del final.
+
+```java
+String text = "   Hello Java   ";
+
+IO.println(text.stripLeading());
+IO.println(text.stripTrailing());
+```
+
+Resultado:
+
+```text
+Hello Java   
+   Hello Java
+```
+
 ### 8.4. Sustituir caracteres o fragmentos: replace()
 
 El método `replace()` permite sustituir todas las apariciones de un carácter o fragmento de texto.
@@ -594,7 +754,155 @@ Resultado:
 bonono
 ```
 
-## 9. Inmutabilidad de String
+### 8.5. Repetir una cadena: repeat()
+
+El método `repeat()` devuelve una nueva cadena que contiene el texto original repetido el número de veces indicado.
+
+```java
+String text = "Hola ";
+
+String result = text.repeat(3);
+
+IO.println(result);
+```
+
+Resultado:
+
+```text
+Hola Hola Hola 
+```
+
+Si indicamos cero, devuelve una cadena vacía.
+
+## 9. Otras operaciones con String
+
+### 9.1. Concatenar cadenas: concat()
+
+El método `concat()` permite unir una cadena con otra.
+
+```java
+String first = "Hola";
+String second = " mundo";
+
+String result = first.concat(second);
+
+IO.println(result);
+```
+
+Resultado:
+
+```text
+Hola mundo
+```
+
+Su resultado es equivalente a utilizar el operador `+`:
+
+```java
+String result = first + second;
+```
+
+Como ocurre con las demás operaciones de `String`, `concat()` no modifica la cadena original.
+
+### 9.2. Unir varias cadenas: String.join()
+
+El método `String.join()` permite unir varias cadenas utilizando un separador.
+
+```java
+String result = String.join(" - ", "Java", "Kotlin", "Python");
+
+IO.println(result);
+```
+
+Resultado:
+
+```text
+Java - Kotlin - Python
+```
+
+También podemos utilizarlo con un array de cadenas:
+
+```java
+String[] languages = {"Java", "Kotlin", "Python"};
+
+String result = String.join(", ", languages);
+
+IO.println(result);
+```
+
+Resultado:
+
+```text
+Java, Kotlin, Python
+```
+
+### 9.3. Convertir una cadena en un array de caracteres: toCharArray()
+
+El método `toCharArray()` devuelve un array de caracteres con el contenido de la cadena.
+
+```java
+String text = "Hola";
+
+char[] letters = text.toCharArray();
+
+for (int i = 0; i < letters.length; i++) {
+    IO.println(letters[i]);
+}
+```
+
+Resultado:
+
+```text
+H
+o
+l
+a
+```
+
+A diferencia de la cadena original, podemos modificar las posiciones del array:
+
+```java
+String text = "Hola";
+
+char[] letters = text.toCharArray();
+
+letters[0] = 'h';
+
+IO.println(letters);
+```
+
+Resultado:
+
+```text
+hola
+```
+
+La cadena original no cambia.
+
+### 9.4. Obtener los bytes de una cadena: getBytes()
+
+El método `getBytes()` permite obtener un array de bytes que representa el contenido de una cadena utilizando una codificación determinada.
+
+Por ejemplo, podemos utilizar UTF-8:
+
+```java
+import java.nio.charset.StandardCharsets;
+
+String text = "Hola";
+
+byte[] data = text.getBytes(StandardCharsets.UTF_8);
+
+IO.println(data.length);
+```
+
+Resultado:
+
+```text
+4
+```
+
+Este método resulta útil cuando necesitamos trabajar con el contenido textual en forma de bytes, por ejemplo, al leer o escribir datos.
+
+## 10. Inmutabilidad de String
 
 Una característica muy importante de `String` es que sus cadenas son inmutables.
 
@@ -674,7 +982,7 @@ HOLA
 
 **Recuerda:** las operaciones de `String` no modifican la cadena original. Devuelven otra cadena con el resultado.
 
-## 10. StringBuilder
+## 11. StringBuilder
 
 Hasta ahora hemos utilizado `String`, que resulta muy cómodo para almacenar y manipular texto.
 
@@ -696,7 +1004,7 @@ Cuando realizamos muchas operaciones de este tipo, podemos generar numerosos obj
 
 Para estos casos Java proporciona `StringBuilder`.
 
-### 10.1. Crear un StringBuilder
+### 11.1. Crear un StringBuilder
 
 Podemos crear un `StringBuilder` indicando su contenido inicial:
 
@@ -712,7 +1020,7 @@ StringBuilder text = new StringBuilder();
 
 A diferencia de `String`, un `StringBuilder` permite modificar su contenido.
 
-### 10.2. Añadir contenido: append()
+### 11.2. Añadir contenido: append()
 
 El método `append()` añade contenido al final de la secuencia.
 
@@ -737,9 +1045,9 @@ Podemos añadir diferentes tipos de datos:
 ```java
 StringBuilder message = new StringBuilder();
 
-message.append("Age: ");
+message.append("Edad: ");
 message.append(25);
-message.append(", active: ");
+message.append(", activo: ");
 message.append(true);
 
 IO.println(message);
@@ -748,12 +1056,12 @@ IO.println(message);
 Resultado:
 
 ```text
-Age: 25, active: true
+Edad: 25, activo: true
 ```
 
 Observa que `append()` modifica el mismo `StringBuilder`, en lugar de devolver una nueva cadena independiente.
 
-### 10.3. Insertar contenido: insert()
+### 11.3. Insertar contenido: insert()
 
 El método `insert()` permite introducir contenido en una posición determinada.
 
@@ -773,7 +1081,7 @@ Hello Java World
 
 El contenido que estaba a partir de esa posición se desplaza para dejar espacio al nuevo texto.
 
-### 10.4. Eliminar contenido: delete() y deleteCharAt()
+### 11.4. Eliminar contenido: delete() y deleteCharAt()
 
 El método `delete()` elimina un fragmento comprendido entre dos posiciones. La posición final no se incluye.
 
@@ -807,7 +1115,7 @@ Resultado:
 Hllo
 ```
 
-### 10.5. Reemplazar contenido: replace()
+### 11.5. Reemplazar contenido: replace()
 
 El método `replace()` sustituye el contenido comprendido entre dos posiciones por otro texto.
 
@@ -825,7 +1133,7 @@ Resultado:
 Hello World
 ```
 
-### 10.6. Modificar un carácter: setCharAt()
+### 11.6. Modificar un carácter: setCharAt()
 
 El método `setCharAt()` permite modificar directamente el carácter situado en una posición.
 
@@ -845,7 +1153,7 @@ hello
 
 Esta operación es especialmente interesante porque, a diferencia de `String`, podemos modificar una posición concreta.
 
-### 10.7. Obtener un carácter y consultar la longitud
+### 11.7. Obtener un carácter y consultar la longitud
 
 Al igual que `String`, `StringBuilder` dispone de los métodos `charAt()` y `length()`.
 
@@ -861,6 +1169,25 @@ Resultado:
 ```text
 4
 J
+```
+
+También dispone del método `isEmpty()`, que devuelve `true` si su longitud es cero.
+
+```java
+StringBuilder text = new StringBuilder();
+
+IO.println(text.isEmpty());
+
+text.append("Java");
+
+IO.println(text.isEmpty());
+```
+
+Resultado:
+
+```text
+true
+false
 ```
 
 También podemos modificar su longitud mediante `setLength()`.
@@ -881,7 +1208,136 @@ Resultado:
 Prog
 ```
 
-### 10.8. Invertir una secuencia: reverse()
+### 11.8. Consultar y modificar la capacidad
+
+Además de la longitud, `StringBuilder` dispone de una capacidad interna.
+
+La longitud (`length()`) indica cuántos caracteres contiene actualmente.
+
+La capacidad (`capacity()`) indica cuánto espacio tiene reservado para almacenar caracteres antes de necesitar ampliar ese espacio.
+
+```java
+StringBuilder text = new StringBuilder();
+
+IO.println(text.length());
+IO.println(text.capacity());
+```
+
+Resultado:
+
+```text
+0
+16
+```
+
+Cuando se crea un `StringBuilder` vacío, su capacidad inicial es normalmente 16 caracteres.
+
+Si indicamos un texto inicial, la capacidad se adapta para poder almacenarlo.
+
+```java
+StringBuilder text = new StringBuilder("Hola");
+
+IO.println(text.length());
+IO.println(text.capacity());
+```
+
+Resultado:
+
+```text
+4
+20
+```
+
+Podemos solicitar una capacidad mínima mediante `ensureCapacity()`:
+
+```java
+StringBuilder text = new StringBuilder();
+
+text.ensureCapacity(100);
+
+IO.println(text.capacity());
+```
+
+La capacidad será como mínimo de 100 caracteres.
+
+También podemos ajustar la capacidad para que se aproxime a la longitud actual mediante `trimToSize()`:
+
+```java
+StringBuilder text = new StringBuilder("Hola mundo");
+
+text.trimToSize();
+
+IO.println(text.length());
+IO.println(text.capacity());
+```
+
+Estos métodos permiten controlar el espacio reservado cuando construimos cadenas de gran tamaño.
+
+### 11.9. Buscar contenido: indexOf() y lastIndexOf()
+
+Al igual que `String`, `StringBuilder` dispone de métodos para buscar caracteres y fragmentos de texto.
+
+`indexOf()` devuelve la posición de la primera aparición.
+
+`lastIndexOf()` devuelve la posición de la última aparición.
+
+```java
+StringBuilder text = new StringBuilder("banana");
+
+IO.println(text.indexOf("na"));
+IO.println(text.lastIndexOf("na"));
+```
+
+Resultado:
+
+```text
+2
+4
+```
+
+Si el texto buscado no aparece, ambos métodos devuelven `-1`.
+
+También podemos indicar una posición desde la que comenzar la búsqueda.
+
+### 11.10. Extraer una parte: substring() y subSequence()
+
+`StringBuilder` también dispone de `substring()`, que permite obtener una parte de su contenido.
+
+```java
+StringBuilder text = new StringBuilder("Programming");
+
+String part = text.substring(0, 4);
+
+IO.println(part);
+```
+
+Resultado:
+
+```text
+Prog
+```
+
+La posición final no se incluye.
+
+También dispone de `subSequence()`, que funciona de forma similar:
+
+```java
+StringBuilder text = new StringBuilder("Programming");
+
+CharSequence part = text.subSequence(0, 4);
+
+IO.println(part);
+```
+
+Resultado:
+
+```text
+Prog
+```
+
+Estos métodos devuelven el fragmento solicitado, pero no modifican el contenido del `StringBuilder` original.
+
+### 11.11. Invertir una secuencia: reverse()
 
 El método `reverse()` invierte el orden de los caracteres.
 
@@ -901,7 +1357,7 @@ avaJ
 
 Esta operación modifica el propio `StringBuilder`.
 
-### 10.9. Convertir StringBuilder en String: toString()
+### 11.12. Convertir StringBuilder en String: toString()
 
 Cuando hemos terminado de construir o modificar un texto, podemos obtener una cadena `String` mediante `toString()`.
 
@@ -924,7 +1380,7 @@ Hello Java
 
 El resultado es una cadena `String` independiente del `StringBuilder`.
 
-## 11. Diferencias entre String y StringBuilder
+## 12. Diferencias entre String y StringBuilder
 
 Ambos permiten trabajar con texto, pero su comportamiento es diferente.
 
@@ -936,9 +1392,12 @@ Ambos permiten trabajar con texto, pero su comportamiento es diferente.
 | Eliminar caracteres | No directamente | `delete()` |
 | Invertir el contenido | No directamente | `reverse()` |
 | Consultar longitud | `length()` | `length()` |
+| Comprobar si está vacío | `isEmpty()` | `isEmpty()` |
 | Obtener un carácter | `charAt()` | `charAt()` |
+| Buscar texto | `indexOf()`, `lastIndexOf()` | `indexOf()`, `lastIndexOf()` |
+| Extraer fragmentos | `substring()` | `substring()` |
 
-### 11.1. ¿Cuándo utilizar cada uno?
+### 12.1. ¿Cuándo utilizar cada uno?
 
 Utilizaremos `String` cuando necesitemos almacenar y consultar textos, realizar comparaciones, buscar fragmentos o efectuar transformaciones puntuales.
 
@@ -967,11 +1426,11 @@ Si realizáramos esta operación utilizando repetidamente la concatenación de `
 
 **Importante:** no significa que debamos utilizar siempre `StringBuilder`. Para operaciones sencillas, `String` suele ser la opción más clara y cómoda.
 
-## 12. Conversión entre cadenas y números
+## 13. Conversión entre cadenas y números
 
 En muchas ocasiones necesitamos convertir una cadena en un número o un número en una cadena.
 
-### 12.1. Convertir un número en una cadena: String.valueOf()
+### 13.1. Convertir un número en una cadena: String.valueOf()
 
 El método `String.valueOf()` permite obtener la representación textual de un valor.
 
@@ -996,7 +1455,7 @@ String text = "" + age;
 
 Sin embargo, `String.valueOf()` expresa mejor la intención de convertir un valor en texto.
 
-### 12.2. Convertir una cadena en un entero: Integer.parseInt()
+### 13.2. Convertir una cadena en un entero: Integer.parseInt()
 
 El método `Integer.parseInt()` permite convertir una cadena que contiene un número entero en un valor de tipo `int`.
 
@@ -1016,7 +1475,7 @@ Resultado:
 
 La cadena debe contener un número entero válido. Si no es así, se producirá un error.
 
-### 12.3. Convertir una cadena en un número decimal: Double.parseDouble()
+### 13.3. Convertir una cadena en un número decimal: Double.parseDouble()
 
 El método `Double.parseDouble()` convierte una cadena en un valor de tipo `double`.
 
@@ -1036,7 +1495,7 @@ Resultado:
 
 En Java, la representación textual de los números decimales utiliza el punto como separador decimal.
 
-### 12.4. Otras conversiones
+### 13.4. Otras conversiones
 
 Existen métodos equivalentes para otros tipos numéricos:
 
@@ -1050,28 +1509,41 @@ Existen métodos equivalentes para otros tipos numéricos:
 
 En el caso de `Boolean.parseBoolean()`, únicamente la cadena `"true"` (sin distinguir mayúsculas y minúsculas) se convierte en `true`. Cualquier otro texto produce `false`.
 
-## 13. Resumen de operaciones
+## 14. Resumen de operaciones
 
 ### String
 
 | Operación | Descripción |
 |---|---|
 | `length()` | Devuelve la longitud de la cadena |
+| `isEmpty()` | Comprueba si la cadena está vacía |
+| `isBlank()` | Comprueba si está vacía o contiene solo espacios en blanco |
 | `charAt(index)` | Obtiene el carácter de una posición |
 | `equals(text)` | Compara el contenido de dos cadenas |
 | `equalsIgnoreCase(text)` | Compara ignorando mayúsculas y minúsculas |
 | `compareTo(text)` | Compara lexicográficamente |
+| `compareToIgnoreCase(text)` | Compara lexicográficamente sin distinguir mayúsculas |
+| `contentEquals(text)` | Compara el contenido con otra secuencia de caracteres |
 | `contains(text)` | Comprueba si contiene un fragmento |
 | `indexOf(text)` | Busca la primera aparición de un fragmento |
+| `lastIndexOf(text)` | Busca la última aparición de un fragmento |
 | `startsWith(text)` | Comprueba cómo comienza una cadena |
 | `endsWith(text)` | Comprueba cómo termina una cadena |
 | `substring(begin)` | Extrae una parte desde una posición |
 | `substring(begin, end)` | Extrae una parte entre dos posiciones |
+| `subSequence(begin, end)` | Obtiene una secuencia de caracteres |
 | `toUpperCase()` | Convierte a mayúsculas |
 | `toLowerCase()` | Convierte a minúsculas |
 | `trim()` | Elimina espacios exteriores habituales |
 | `strip()` | Elimina espacios en blanco exteriores |
+| `stripLeading()` | Elimina espacios en blanco iniciales |
+| `stripTrailing()` | Elimina espacios en blanco finales |
 | `replace(old, new)` | Sustituye caracteres o fragmentos |
+| `repeat(count)` | Repite una cadena |
+| `concat(text)` | Concatena otra cadena |
+| `String.join(separator, ...)` | Une varias cadenas con un separador |
+| `toCharArray()` | Convierte la cadena en un array de caracteres |
+| `getBytes(charset)` | Obtiene los bytes de la cadena |
 | `String.valueOf(value)` | Convierte un valor en una cadena |
 
 ### StringBuilder
@@ -1085,19 +1557,27 @@ En el caso de `Boolean.parseBoolean()`, únicamente la cadena `"true"` (sin dist
 | `replace(start, end, text)` | Sustituye un fragmento |
 | `setCharAt(index, char)` | Modifica un carácter |
 | `length()` | Devuelve la longitud |
+| `isEmpty()` | Comprueba si está vacío |
+| `capacity()` | Devuelve la capacidad reservada |
+| `ensureCapacity(minimum)` | Solicita una capacidad mínima |
+| `trimToSize()` | Ajusta la capacidad a la longitud actual |
 | `charAt(index)` | Obtiene un carácter |
 | `setLength(length)` | Modifica la longitud |
+| `indexOf(text)` | Busca la primera aparición |
+| `lastIndexOf(text)` | Busca la última aparición |
+| `substring(begin, end)` | Extrae una parte del contenido |
+| `subSequence(begin, end)` | Obtiene una secuencia de caracteres |
 | `reverse()` | Invierte el contenido |
 | `toString()` | Obtiene una cadena `String` |
 
-## 14. Ejemplos completos
+## 15. Ejemplos completos
 
 ### Ejemplo 1. Contar vocales
 
 Solicitar una cadena y contar cuántas vocales contiene.
 
 ```java
-String text = IO.readln("Enter a text: ");
+String text = IO.readln("Introduce un texto: ");
 
 int count = 0;
 
@@ -1112,7 +1592,7 @@ for (int i = 0; i < text.length(); i++) {
     }
 }
 
-IO.println("Number of vowels: " + count);
+IO.println("Número de vocales: " + count);
 ```
 
 ### Ejemplo 2. Comprobar si una palabra es un palíndromo
@@ -1122,7 +1602,7 @@ Una palabra es un palíndromo si se lee igual de izquierda a derecha que de dere
 Por ejemplo: `radar`, `level` o `reconocer`.
 
 ```java
-String word = IO.readln("Enter a word: ");
+String word = IO.readln("Introduce una palabra: ");
 
 boolean palindrome = true;
 
@@ -1134,9 +1614,9 @@ for (int i = 0; i < word.length() / 2; i++) {
 }
 
 if (palindrome) {
-    IO.println("It is a palindrome");
+    IO.println("Es un palíndromo");
 } else {
-    IO.println("It is not a palindrome");
+    IO.println("No es un palíndromo");
 }
 ```
 
@@ -1145,7 +1625,7 @@ if (palindrome) {
 Solicitar una dirección de correo electrónico y mostrar el nombre de usuario y el dominio.
 
 ```java
-String email = IO.readln("Enter an email address: ");
+String email = IO.readln("Introduce una dirección de correo: ");
 
 int position = email.indexOf('@');
 
@@ -1153,10 +1633,10 @@ if (position > 0 && position < email.length() - 1) {
     String user = email.substring(0, position);
     String domain = email.substring(position + 1);
 
-    IO.println("User: " + user);
-    IO.println("Domain: " + domain);
+    IO.println("Usuario: " + user);
+    IO.println("Dominio: " + domain);
 } else {
-    IO.println("Invalid email address");
+    IO.println("Dirección de correo no válida");
 }
 ```
 
@@ -1184,12 +1664,15 @@ Resultado:
 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 ```
 
-## 15. Ideas fundamentales
+## 16. Ideas fundamentales
 
 - `String` permite almacenar y manipular cadenas de caracteres.
 - Una cadena es una secuencia ordenada de caracteres.
+- Una cadena vacía (`""`) no es lo mismo que una cadena nula (`null`).
 - Podemos recorrer una cadena utilizando un bucle y `charAt()`.
 - Las posiciones de los caracteres comienzan en cero.
+- `isEmpty()` comprueba si una cadena tiene longitud cero.
+- `isBlank()` también considera vacías las cadenas que contienen únicamente espacios en blanco.
 - Para comparar el contenido de dos cadenas utilizamos `equals()`.
 - Las cadenas `String` son inmutables: sus operaciones devuelven nuevas cadenas.
 - Podemos buscar, extraer, transformar y sustituir fragmentos de texto.

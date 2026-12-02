@@ -1,4 +1,5 @@
 void main() {
+
     String text = IO.readln("Introduce el texto: ");
     String lowerText = text.toLowerCase();
 
@@ -9,7 +10,11 @@ void main() {
         // Version en minúscula del carácter i-estimo del texto
         char ch = lowerText.charAt(i);
 
-        if(ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') continue;
+        if(ch == 'a' ||
+           ch == 'e' ||
+           ch == 'i' ||
+           ch == 'o' ||
+           ch == 'u') continue;
 
         result.append(text.charAt(i));
     }

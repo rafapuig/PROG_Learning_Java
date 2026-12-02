@@ -3,8 +3,8 @@ void main() {
     String text = IO.readln("Introduce una frase: ")
             .toLowerCase();
 
-    int vowelsCount = 0;
-    int consonantsCount = 0;
+    int vowels = 0;
+    int consonants = 0;
 
     for (int i = 0; i < text.length(); i++) {
 
@@ -15,12 +15,12 @@ void main() {
             if (current == 'a' || current == 'e'
                 || current == 'i' || current == 'o'
                 || current == 'u') {
-                vowelsCount++;
+                vowels++;
             } else { // Si es una letra y no es una vocal es una consonante
-                consonantsCount++;
+                consonants++;
             }
         }
     }
-    IO.println("Vocales: " + vowelsCount);
-    IO.println("Consonantes: " + consonantsCount);
+    IO.println("Vocales: " + vowels);
+    IO.println("Consonantes: " + consonants);
 }

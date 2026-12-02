@@ -22,7 +22,7 @@ void main() {
 
     final Product[] products = {
             new Product("Teclado", 29.95f),
-            new Product("Raton", 15.5f),
+            new Product("Ratón", 15.5f),
             new Product("Monitor", 189.99f),
             new Product("Alfombrilla", 5.95f),
     };

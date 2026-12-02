@@ -7,10 +7,10 @@ void main() {
 
     for(int i = 0; i < text.length(); i++) {
         // Version en minúscula del carácter i-estimo del texto
-        char ch = Character.toLowerCase(text.charAt(i));
+        char current = Character.toLowerCase(text.charAt(i));
 
-        if(ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') continue;
-        builder.append(ch);
+        if("aeiouáéíóúü".indexOf(current) >= 0) continue;
+        builder.append(current);
     }
 
     IO.println(builder.toString());

@@ -1,4 +1,5 @@
 void main() {
+
     String text = IO.readln("Introduce un texto: ");
 
     // Forma 2

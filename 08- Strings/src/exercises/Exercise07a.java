@@ -12,12 +12,15 @@ void main() {
     String result = "";
 
     for (int i = 0; i < text.length(); i++) {
+
         char current =  text.charAt(i);
+
         if (current == oldChar) {
             result += newChar;
         } else {
-            result += text.charAt(i);
+            result += current;
         }
     }
+
     IO.println("Resultado" + result);
 }

@@ -1,4 +1,5 @@
 void main() {
+
     String sentence = IO.readln("Introduce una frase: ");
     String word = IO.readln("Introduce una palabra: ");
 

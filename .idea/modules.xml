@@ -10,7 +10,10 @@
       <module fileurl="file://$PROJECT_DIR$/06-Statements/06-Statements.iml" filepath="$PROJECT_DIR$/06-Statements/06-Statements.iml" />
       <module fileurl="file://$PROJECT_DIR$/07-Arrays I/07-Arrays I.iml" filepath="$PROJECT_DIR$/07-Arrays I/07-Arrays I.iml" />
       <module fileurl="file://$PROJECT_DIR$/08- Strings/08- Strings.iml" filepath="$PROJECT_DIR$/08- Strings/08- Strings.iml" />
-      <module fileurl="file://$PROJECT_DIR$/09-Functions/09-Functions.iml" filepath="$PROJECT_DIR$/09-Functions/09-Functions.iml" />
+      <module fileurl="file://$PROJECT_DIR$/09-Formatting/09-Formatting.iml" filepath="$PROJECT_DIR$/09-Formatting/09-Formatting.iml" />
+      <module fileurl="file://$PROJECT_DIR$/10-Regular Expresions/10-Regular Expresions.iml" filepath="$PROJECT_DIR$/10-Regular Expresions/10-Regular Expresions.iml" />
+      <module fileurl="file://$PROJECT_DIR$/11-Records/11-Records.iml" filepath="$PROJECT_DIR$/11-Records/11-Records.iml" />
+      <module fileurl="file://$PROJECT_DIR$/12-Functions/12-Functions.iml" filepath="$PROJECT_DIR$/12-Functions/12-Functions.iml" />
       <module fileurl="file://$PROJECT_DIR$/ProgJAVA.iml" filepath="$PROJECT_DIR$/ProgJAVA.iml" />
     </modules>
   </component>

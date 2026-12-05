@@ -8,12 +8,14 @@
       <module fileurl="file://$PROJECT_DIR$/04-Data Types/04-Data Types.iml" filepath="$PROJECT_DIR$/04-Data Types/04-Data Types.iml" />
       <module fileurl="file://$PROJECT_DIR$/05-Operators/05-Operators.iml" filepath="$PROJECT_DIR$/05-Operators/05-Operators.iml" />
       <module fileurl="file://$PROJECT_DIR$/06-Statements/06-Statements.iml" filepath="$PROJECT_DIR$/06-Statements/06-Statements.iml" />
-      <module fileurl="file://$PROJECT_DIR$/07-Arrays I/07-Arrays I.iml" filepath="$PROJECT_DIR$/07-Arrays I/07-Arrays I.iml" />
-      <module fileurl="file://$PROJECT_DIR$/08- Strings/08- Strings.iml" filepath="$PROJECT_DIR$/08- Strings/08- Strings.iml" />
-      <module fileurl="file://$PROJECT_DIR$/09-Formatting/09-Formatting.iml" filepath="$PROJECT_DIR$/09-Formatting/09-Formatting.iml" />
-      <module fileurl="file://$PROJECT_DIR$/10-Regular Expresions/10-Regular Expresions.iml" filepath="$PROJECT_DIR$/10-Regular Expresions/10-Regular Expresions.iml" />
-      <module fileurl="file://$PROJECT_DIR$/11-Records/11-Records.iml" filepath="$PROJECT_DIR$/11-Records/11-Records.iml" />
-      <module fileurl="file://$PROJECT_DIR$/12-Functions/12-Functions.iml" filepath="$PROJECT_DIR$/12-Functions/12-Functions.iml" />
+      <module fileurl="file://$PROJECT_DIR$/07-POO Fundamentals/07-POO Fundamentals.iml" filepath="$PROJECT_DIR$/07-POO Fundamentals/07-POO Fundamentals.iml" />
+      <module fileurl="file://$PROJECT_DIR$/08-Wrappers/08-Wrappers.iml" filepath="$PROJECT_DIR$/08-Wrappers/08-Wrappers.iml" />
+      <module fileurl="file://$PROJECT_DIR$/09-Arrays I/09-Arrays I.iml" filepath="$PROJECT_DIR$/09-Arrays I/09-Arrays I.iml" />
+      <module fileurl="file://$PROJECT_DIR$/10-Strings/10-Strings.iml" filepath="$PROJECT_DIR$/10-Strings/10-Strings.iml" />
+      <module fileurl="file://$PROJECT_DIR$/11-Formatting/11-Formatting.iml" filepath="$PROJECT_DIR$/11-Formatting/11-Formatting.iml" />
+      <module fileurl="file://$PROJECT_DIR$/12-Records/12-Records.iml" filepath="$PROJECT_DIR$/12-Records/12-Records.iml" />
+      <module fileurl="file://$PROJECT_DIR$/13-Regular Expresions/13-Regular Expresions.iml" filepath="$PROJECT_DIR$/13-Regular Expresions/13-Regular Expresions.iml" />
+      <module fileurl="file://$PROJECT_DIR$/14-Functions/14-Functions.iml" filepath="$PROJECT_DIR$/14-Functions/14-Functions.iml" />
       <module fileurl="file://$PROJECT_DIR$/ProgJAVA.iml" filepath="$PROJECT_DIR$/ProgJAVA.iml" />
     </modules>
   </component>

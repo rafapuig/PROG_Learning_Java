@@ -1,4 +1,4 @@
-# Formateo de cadenas en Java
+# Tema 11. Tratamiento de textos II: Formateo de textos en Java
 
 ## 1. Introducción
 

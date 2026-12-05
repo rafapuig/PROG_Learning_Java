@@ -1,3 +1,5 @@
+# Tema 10. Tratamiento de textos I: String y StringBuilder
+
 ## 1. Introducción
 
 Hasta ahora hemos trabajado con datos de distintos tipos, como números, valores booleanos y arrays. Sin embargo, existe otro tipo de información que utilizamos constantemente en nuestros programas: el texto.

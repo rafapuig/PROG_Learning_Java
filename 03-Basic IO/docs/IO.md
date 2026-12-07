@@ -1,4 +1,4 @@
-# Entrada y salida simplificada en Java con `IO`
+# Tema 3. Entrada y salida simplificada en Java con `IO`
 
 A partir de **Java 25**, el JDK incorpora la clase `IO`, que simplifica la entrada y salida de datos en programas de consola.
 

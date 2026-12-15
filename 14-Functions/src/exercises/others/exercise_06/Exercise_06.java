@@ -6,6 +6,7 @@
 
 void main() {
 
+    // Carácter para sustituir por cada letra que aún no ha sido descubierta
     final char SUBSTITUTION_CHAR = '_';
 
     // Iniciar número de vidas

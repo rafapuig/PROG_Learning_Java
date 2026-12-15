@@ -1,6 +1,6 @@
 /**
  * El ahorcado
- * <p>
+ *
  * Usando la función charAt de los String
  *
  * En esta versión
@@ -13,7 +13,7 @@ void main() {
     final char CLEAR_CHAR = ' ';
     final char SUBSTITUTION_CHAR = '_';
 
-    // Iniciar numero de vidas
+    // Iniciar número de vidas
     int lives = 5;
 
     // Inicializar letras no encontradas

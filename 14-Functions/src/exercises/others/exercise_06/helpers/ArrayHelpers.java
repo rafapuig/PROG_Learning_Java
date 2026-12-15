@@ -1,4 +1,4 @@
-package exercises.exercise_06.helpers;
+package exercises.others.exercise_06.helpers;
 
 import java.util.Arrays;
 

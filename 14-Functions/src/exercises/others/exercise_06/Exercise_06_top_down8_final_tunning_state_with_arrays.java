@@ -1,4 +1,4 @@
-import static exercises.exercise_06.helpers.Helpers.*;
+import static exercises.others.exercise_06.helpers.CharArrayHelpers.*;
 
 /**
  * El ahorcado
@@ -11,10 +11,10 @@ import static exercises.exercise_06.helpers.Helpers.*;
 final int INITIAL_LIVES = 5;
 final char MASKED_LETTER = '_';
 final char SUBSTITUTION_CHAR = '_';
-String secretWord;
-String maskedWord;
-String notInSecretWordLetters;
-String usedLetters;
+char[] secretWord;
+char[] maskedWord;
+char[] notInSecretWordLetters;
+char[] usedLetters;
 int lives;
 boolean isSecretWordGuessed;
 
@@ -153,11 +153,11 @@ private void initializeLives() {
 }
 
 private void initializeNotInSecretWordLetters() {
-    notInSecretWordLetters = "";
+    notInSecretWordLetters = new char[0];
 }
 
 private void initializeUsedLetters() {
-    usedLetters = "";
+    usedLetters = new char[0];
 }
 
 
@@ -182,8 +182,8 @@ private boolean hasLives() {
 
 /* Métodos todavía desacoplados (no dependen del estado) */
 
-String askSecretWord() {
-    return IO.readln("Dime la palabra secreta a adivinar: ");
+char[] askSecretWord() {
+    return IO.readln("Dime la palabra secreta a adivinar: ").toCharArray();
 }
 
 char askLetter() {
@@ -223,6 +223,8 @@ void printRemainingLives() {
     IO.println("Te quedan " + lives + " vidas");
 }
 
+
+
 void printNotInSecretWordLetters() {
     IO.print("Letras que no están: ");
     printCharacters(notInSecretWordLetters, ", ");
@@ -233,7 +235,7 @@ void printMaskedWord() {
 }
 
 
-String createInitialMaskedWord() {
+char[] createInitialMaskedWord() {
     return replace(secretWord, MASKED_LETTER, true);
 }
 
@@ -245,24 +247,28 @@ boolean checkHasBeenAdded(char letter) {
     return contains(notInSecretWordLetters, letter);
 }
 
+
 int matchesCountInSecretWord(char letter) {
     return matchesCount(secretWord, letter);
 }
 
 
-String uncoverMaskedLetter(char letter) {
-    return unmaskLetter(maskedWord, secretWord, letter);
+char[] uncoverMaskedLetter(char letter) {
+    return unmaskCharacter(maskedWord, secretWord, letter);
 }
+
 
 boolean checkSecretWordGuessed() {
     return !contains(maskedWord, MASKED_LETTER);
 }
 
+
 void addToUsedLetters(char letter) {
-    usedLetters += letter;
+    usedLetters = append(usedLetters, letter);
 }
 
+
 void addToNotInSecretWordLetters(char letter) {
-    notInSecretWordLetters += letter;
+    notInSecretWordLetters = append(notInSecretWordLetters, letter);
 }
 

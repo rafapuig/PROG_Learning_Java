@@ -1,4 +1,4 @@
-import static exercises.exercise_06.helpers.CharArrayHelpers.*;
+import static exercises.others.exercise_06.helpers.ArrayHelpers.*;
 
 /**
  * El ahorcado
@@ -11,10 +11,10 @@ import static exercises.exercise_06.helpers.CharArrayHelpers.*;
 final int INITIAL_LIVES = 5;
 final char MASKED_LETTER = '_';
 final char SUBSTITUTION_CHAR = '_';
-char[] secretWord;
-char[] maskedWord;
-char[] notInSecretWordLetters;
-char[] usedLetters;
+Character[] secretWord;
+Character[] maskedWord;
+Character[] notInSecretWordLetters;
+Character[] usedLetters;
 int lives;
 boolean isSecretWordGuessed;
 
@@ -153,11 +153,11 @@ private void initializeLives() {
 }
 
 private void initializeNotInSecretWordLetters() {
-    notInSecretWordLetters = new char[0];
+    notInSecretWordLetters = new Character[0];
 }
 
 private void initializeUsedLetters() {
-    usedLetters = new char[0];
+    usedLetters = new Character[0];
 }
 
 
@@ -182,8 +182,13 @@ private boolean hasLives() {
 
 /* Métodos todavía desacoplados (no dependen del estado) */
 
-char[] askSecretWord() {
-    return IO.readln("Dime la palabra secreta a adivinar: ").toCharArray();
+Character[] askSecretWord() {
+    String input = IO.readln("Dime la palabra secreta a adivinar: ");
+    Character[] secretWord = new Character[input.length()];
+    for (int i = 0; i < secretWord.length; i++) {
+        secretWord[i] = input.charAt(i);
+    }
+    return secretWord;
 }
 
 char askLetter() {
@@ -227,15 +232,15 @@ void printRemainingLives() {
 
 void printNotInSecretWordLetters() {
     IO.print("Letras que no están: ");
-    printCharacters(notInSecretWordLetters, ", ");
+    print(notInSecretWordLetters, ", ");
 }
 
 void printMaskedWord() {
-    printCharacters(maskedWord, " ");
+    print(maskedWord, " ");
 }
 
 
-char[] createInitialMaskedWord() {
+Character[] createInitialMaskedWord() {
     return replace(secretWord, MASKED_LETTER, true);
 }
 
@@ -253,7 +258,7 @@ int matchesCountInSecretWord(char letter) {
 }
 
 
-char[] uncoverMaskedLetter(char letter) {
+Character[] uncoverMaskedLetter(char letter) {
     return unmaskCharacter(maskedWord, secretWord, letter);
 }
 

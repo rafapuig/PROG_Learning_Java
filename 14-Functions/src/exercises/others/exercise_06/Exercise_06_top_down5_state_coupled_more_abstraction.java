@@ -1,4 +1,4 @@
-import static exercises.exercise_06.helpers.Helpers.*;
+import static exercises.others.exercise_06.helpers.Helpers.*;
 
 /**
  * El ahorcado

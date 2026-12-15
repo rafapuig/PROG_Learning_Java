@@ -1,22 +1,29 @@
 /**
- * 1) Escribe una función con nombre isLeapYear que reciba un año mediante un parámetro de entrada de tipo entero
+ * 1) Escribe una función con nombre isLeapYear que reciba un año
+ * mediante un parámetro de entrada de tipo entero
  * y devuelva true o false dependiendo de si el año se considera bisiesto o no.
- * <p>
- * 2) Escribe una función con nombre numDays que acepte un mes y un año y devuelva el número de días de ese mes
- * para ese año. Si el mes es febrero y el año es bisiesto la función debe devolver 29.
+ *
+ * 2) Escribe una función con nombre numDays que acepte un mes y un año
+ * y devuelva el número de días de ese mes para ese año.
+ * Si el mes es febrero y el año es bisiesto la función debe devolver 29.
  * Pista: Usa la función isLeapYear
- * <p>
- * 3) Escribe una función checkDate, que reciba un día, un mes, y un año y compruebe si la fecha es válida o no.
- * <p>
- * 4) Escribe un programa que pida al usuario que introduzca una fecha (día, mes y año) y calcule los días que
- * han pasado desde que empezó ese año hasta la el día de la fecha introducida.
- * Debe validar la fecha introducida, y mostrar un mensaje de error cuando la fecha no sea válida.
- * Se debe volver a pedir al usuario la fecha hasta que la fecha inntroducida sea válida.
+
+ * 3) Escribe una función checkDate, que reciba un día, un mes, y un año
+ * y compruebe si la fecha es válida o no.
+ *
+ * 4) Escribe un programa que pida al usuario que introduzca una fecha
+ * (día, mes y año) y calcule los días que han pasado desde que empezó ese año
+ * hasta el día de la fecha introducida.
+ * Debe validar la fecha introducida, y mostrar un mensaje de error
+ * cuando la fecha no sea válida.
+ * Se debe volver a pedir al usuario la fecha hasta que la fecha
+ * introducida sea válida.
  */
 
 boolean isLeapYear(int year) {
     return year % 400 == 0 || (year % 4 == 0 && year % 100 != 0);
 }
+
 
 int numDays(int month, int year) {
     return switch (month) {
@@ -27,10 +34,12 @@ int numDays(int month, int year) {
     };
 }
 
+
 boolean checkDate(int day, int month, int year) {
     if (month < 1 || month > 12) return false;
     return day <= numDays(month, year);
 }
+
 
 void testIsLeapYear() {
     final String errorMessage = "Año bisiesto incorrecto";
@@ -41,17 +50,20 @@ void testIsLeapYear() {
     assertTrue(!isLeapYear(1999), errorMessage); // false
 }
 
+
 void assertTrue(boolean condition, String message) {
     if (!condition) {
         IO.println(message);
     }
 }
 
+
 void assertEquals(int result, int expected, String errorMessage) {
     if (result != expected) {
         IO.println(errorMessage);
     }
 }
+
 
 void testNumDays() {
     final String errorMessage = "Número de días incorrecto";
@@ -71,6 +83,7 @@ void testNumDays() {
     assertEquals(numDays(11, 2026), 30, errorMessage);
     assertEquals(numDays(12, 2026), 31, errorMessage);
 }
+
 
 void testCheckDate() {
 

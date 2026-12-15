@@ -1,4 +1,4 @@
-import static exercises.exercise_06.helpers.Helpers.*;
+import static exercises.others.exercise_06.helpers.Helpers.*;
 
 /**
  * El ahorcado
@@ -8,7 +8,6 @@ import static exercises.exercise_06.helpers.Helpers.*;
  * Diseño top-down
  */
 
-final int INITIAL_LIVES = 5;
 final char MASKED_LETTER = '_';
 final char SUBSTITUTION_CHAR = '_';
 String secretWord;
@@ -19,11 +18,23 @@ int lives;
 
 void main() {
 
-    // Inicializar el juego a su estado inicial
-    initGame();
+    // Iniciar numero de vidas
+    lives = 5;
+
+    // Inicializar letras no encontradas
+    notInSecretWordLetters = "";
+
+    // Inicializar letras usadas
+    usedLetters = "";
 
     // Inicializar si la palabra secreta ha sido adivinada
     boolean isSecretWordGuessed = false;
+
+    // Pedir palabra secreta al administrador
+    secretWord = askSecretWord();
+
+    // Inicializar la palabra enmascarada
+    maskedWord = createInitialMaskedWord();
 
     // Imprimir la palabra enmascarada
     printMaskedWord();
@@ -40,11 +51,14 @@ void main() {
             // Imprimir que ya ha sido usada anteriormente y que el jugador pierde una vida
             printAlreadyUsedLetter(letter);
 
-            // El jugador pierde una vida
-            lostLife();
+            // Restar una vida al jugador
+            lives--;
+
+            // Imprimir que el jugador ha pedido una vida
+            printLostLife();
 
             // Sí se han acabado las vidas del jugador terminar el juego
-            if (!hasLives()) break;
+            if (lives == 0) continue;
 
         } else {
             // Añadir la letra a la lista de letras usadas
@@ -60,14 +74,20 @@ void main() {
                 // Imprimir que no se ha encontrado la letra en la palabra secreta
                 printLetterNotFound(letter);
 
-                // Actualizar letras no encontradas en la palabra secreta
-                updateNotInSecretWordLetters(letter);
+                // Comprobar si está en la lista de letras que no están en la palabra secreta
+                boolean hasBeenAdded = checkHasBeenAdded(letter);
 
-                // El jugador pierde una vida
-                lostLife();
+                // Añadir la letra a la lista de letras no encontradas en la palabra secreta
+                if (!hasBeenAdded) addToNotInSecretWordLetters(letter);
+
+                // quitar una vida al jugador
+                lives--;
+
+                // Imprimir que el jugador ha pedido una vida
+                printLostLife();
 
                 // Sí se han acabado las vidas del jugador terminar el juego
-                if (!hasLives()) break;
+                if (lives == 0) continue;
 
             } else { // Sí se ha encontrado la letra al menos una vez
 
@@ -75,11 +95,12 @@ void main() {
                 printTimesLetterFound(matchCount, letter);
 
                 // Actualizar la palabra enmascarada
-                updateMaskedWord(letter);
+                maskedWord = uncoverMaskedLetter(letter);
 
                 // Comprobar que se ha adivinado la palabra completa y actualizar
                 isSecretWordGuessed = checkSecretWordGuessed();
             }
+
         }
 
         // Imprimir la palabra enmascarada
@@ -94,86 +115,19 @@ void main() {
         // Imprimir vidas restantes
         printRemainingLives();
 
-    } while (hasLives()); // mientras el juego no tenga que finalizar
+    } while (lives > 0); // mientras el juego no tenga que finalizar
 
     // Fin del juego
-    endGame(isSecretWordGuessed);
-}
 
-private void endGame(boolean isSecretWordGuessed) {
     // Si el jugador ha descubierto la palabra imprimir mensaje de ganador
     if (isSecretWordGuessed) {
         // Imprimir que el jugador ha adivinado la palabra secreta
         printSecretWordGuessed();
-        return;
     }
 
     // Imprimir que has perdido si se te acabaron las vidas
-    if (!hasLives()) printNoLivesLeft();
+    if (lives == 0) printNoLivesLeft();
 }
-
-
-private void updateMaskedWord(char letter) {
-    maskedWord = uncoverMaskedLetter(letter);
-}
-
-private void updateNotInSecretWordLetters(char letter) {
-    // Comprobar si está en la lista de letras que no están en la palabra secreta
-    boolean hasBeenAdded = checkHasBeenAdded(letter);
-
-    // Añadir la letra a la lista de letras no encontradas en la palabra secreta
-    if (!hasBeenAdded) addToNotInSecretWordLetters(letter);
-}
-
-
-
-private void initGame() {
-    // Iniciar numero de vidas
-    initializeLives();
-
-    // Inicializar letras no encontradas
-    initializeNotInSecretWordLetters();
-
-    // Inicializar letras usadas
-    initializeUsedLetters();
-
-    // Pedir palabra secreta al administrador
-    secretWord = askSecretWord();
-
-    // Inicializar la palabra enmascarada
-    maskedWord = createInitialMaskedWord();
-}
-
-private void initializeLives() {
-    lives = INITIAL_LIVES;
-}
-
-private void initializeNotInSecretWordLetters() {
-    notInSecretWordLetters = "";
-}
-
-private void initializeUsedLetters() {
-    usedLetters = "";
-}
-
-
-private void lostLife() {
-    // Restar una vida al jugador
-    loseALife();
-
-    // Imprimir que el jugador ha pedido una vida
-    printLostLife();
-}
-
-private void loseALife() {
-    lives--;
-}
-
-private boolean hasLives() {
-    return lives > 0;
-}
-
-
 
 
 /* Métodos todavía desacoplados (no dependen del estado) */

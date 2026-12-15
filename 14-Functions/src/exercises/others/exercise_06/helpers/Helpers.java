@@ -1,4 +1,4 @@
-package exercises.exercise_06.helpers;
+package exercises.others.exercise_06.helpers;
 
 public class Helpers {
 

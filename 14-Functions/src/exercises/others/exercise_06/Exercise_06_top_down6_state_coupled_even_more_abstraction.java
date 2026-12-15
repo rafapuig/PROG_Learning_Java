@@ -1,4 +1,4 @@
-import static exercises.exercise_06.helpers.ArrayHelpers.*;
+import static exercises.others.exercise_06.helpers.Helpers.*;
 
 /**
  * El ahorcado
@@ -11,17 +11,19 @@ import static exercises.exercise_06.helpers.ArrayHelpers.*;
 final int INITIAL_LIVES = 5;
 final char MASKED_LETTER = '_';
 final char SUBSTITUTION_CHAR = '_';
-Character[] secretWord;
-Character[] maskedWord;
-Character[] notInSecretWordLetters;
-Character[] usedLetters;
+String secretWord;
+String maskedWord;
+String notInSecretWordLetters;
+String usedLetters;
 int lives;
-boolean isSecretWordGuessed;
 
 void main() {
 
     // Inicializar el juego a su estado inicial
     initGame();
+
+    // Inicializar si la palabra secreta ha sido adivinada
+    boolean isSecretWordGuessed = false;
 
     // Imprimir la palabra enmascarada
     printMaskedWord();
@@ -42,7 +44,7 @@ void main() {
             lostLife();
 
             // Sí se han acabado las vidas del jugador terminar el juego
-            if (!hasLives()) continue;
+            if (!hasLives()) break;
 
         } else {
             // Añadir la letra a la lista de letras usadas
@@ -65,7 +67,7 @@ void main() {
                 lostLife();
 
                 // Sí se han acabado las vidas del jugador terminar el juego
-                if (!hasLives()) continue;
+                if (!hasLives()) break;
 
             } else { // Sí se ha encontrado la letra al menos una vez
 
@@ -84,7 +86,7 @@ void main() {
         printMaskedWord();
 
         // Si la palabra ha sido adivinada, terminar
-        if (isSecretWordGuessed) continue; // termina el juego directamente
+        if (isSecretWordGuessed) break; // termina el juego directamente
 
         // Imprimir letras que no están en la palabra secreta
         printNotInSecretWordLetters();
@@ -92,14 +94,10 @@ void main() {
         // Imprimir vidas restantes
         printRemainingLives();
 
-    } while (!hasToEndGame()); // mientras el juego no tenga que finalizar
+    } while (hasLives()); // mientras el juego no tenga que finalizar
 
     // Fin del juego
     endGame(isSecretWordGuessed);
-}
-
-private boolean hasToEndGame() {
-    return isSecretWordGuessed || lives == 0;
 }
 
 private void endGame(boolean isSecretWordGuessed) {
@@ -128,6 +126,7 @@ private void updateNotInSecretWordLetters(char letter) {
 }
 
 
+
 private void initGame() {
     // Iniciar numero de vidas
     initializeLives();
@@ -143,9 +142,6 @@ private void initGame() {
 
     // Inicializar la palabra enmascarada
     maskedWord = createInitialMaskedWord();
-
-    // Inicializar si la palabra secreta ha sido adivinada
-    isSecretWordGuessed = false;
 }
 
 private void initializeLives() {
@@ -153,11 +149,11 @@ private void initializeLives() {
 }
 
 private void initializeNotInSecretWordLetters() {
-    notInSecretWordLetters = new Character[0];
+    notInSecretWordLetters = "";
 }
 
 private void initializeUsedLetters() {
-    usedLetters = new Character[0];
+    usedLetters = "";
 }
 
 
@@ -182,13 +178,8 @@ private boolean hasLives() {
 
 /* Métodos todavía desacoplados (no dependen del estado) */
 
-Character[] askSecretWord() {
-    String input = IO.readln("Dime la palabra secreta a adivinar: ");
-    Character[] secretWord = new Character[input.length()];
-    for (int i = 0; i < secretWord.length; i++) {
-        secretWord[i] = input.charAt(i);
-    }
-    return secretWord;
+String askSecretWord() {
+    return IO.readln("Dime la palabra secreta a adivinar: ");
 }
 
 char askLetter() {
@@ -228,19 +219,17 @@ void printRemainingLives() {
     IO.println("Te quedan " + lives + " vidas");
 }
 
-
-
 void printNotInSecretWordLetters() {
     IO.print("Letras que no están: ");
-    print(notInSecretWordLetters, ", ");
+    printCharacters(notInSecretWordLetters, ", ");
 }
 
 void printMaskedWord() {
-    print(maskedWord, " ");
+    printCharacters(maskedWord, " ");
 }
 
 
-Character[] createInitialMaskedWord() {
+String createInitialMaskedWord() {
     return replace(secretWord, MASKED_LETTER, true);
 }
 
@@ -252,28 +241,24 @@ boolean checkHasBeenAdded(char letter) {
     return contains(notInSecretWordLetters, letter);
 }
 
-
 int matchesCountInSecretWord(char letter) {
     return matchesCount(secretWord, letter);
 }
 
 
-Character[] uncoverMaskedLetter(char letter) {
-    return unmaskCharacter(maskedWord, secretWord, letter);
+String uncoverMaskedLetter(char letter) {
+    return unmaskLetter(maskedWord, secretWord, letter);
 }
-
 
 boolean checkSecretWordGuessed() {
     return !contains(maskedWord, MASKED_LETTER);
 }
 
-
 void addToUsedLetters(char letter) {
-    usedLetters = append(usedLetters, letter);
+    usedLetters += letter;
 }
 
-
 void addToNotInSecretWordLetters(char letter) {
-    notInSecretWordLetters = append(notInSecretWordLetters, letter);
+    notInSecretWordLetters += letter;
 }
 

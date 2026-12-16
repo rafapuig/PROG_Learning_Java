@@ -11,7 +11,7 @@
  * y en que punto de su código cedió el control.
  * Esta estructura funciona como una pila, es decir, una LIFO. Lo ultimo, que entra es lo primero que sale.
  *
- * Tiene su logica, si la funcion A llama a la funcion B, y la funcion B a la funcion C.
+ * Tiene su lógica, si la función A llama a la función B, y la función B a la función C.
  * Se ejecutara el codigo de C,
  * y cuando retorne se sigue con B
  * y cuando termine B se sigue con A.

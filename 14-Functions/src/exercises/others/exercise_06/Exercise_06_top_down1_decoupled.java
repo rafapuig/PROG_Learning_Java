@@ -26,9 +26,9 @@ void main() {
     final String word = askSecretWord();
 
     // Inicializar la palabra enmascarada
-    String maskedWord = createInitialMaskedWord(word, SUBSTITUTION_CHAR);
+    String maskedWord = createMaskedWord(word, SUBSTITUTION_CHAR);
 
-    // Imprimir la palabra enmascarada
+    // Imprimir la palabra enmascarada (con espacios intermedios)
     printMaskedWord(maskedWord);
 
     do {
@@ -40,7 +40,8 @@ void main() {
 
         // Si la letra ya ha sido usada
         if (hasBeenUsedLetter) {
-            // Imprimir que ya ha sido usada anteriormente y que el jugador pierde una vida
+            // Imprimir que ya ha sido usada anteriormente
+            // y que el jugador pierde una vida
             printUsedLetter(letter);
 
             // Restar una vida al jugador
@@ -58,10 +59,7 @@ void main() {
 
             // Buscar la letra en la palabra
             // contar cuantas coincidencias
-            int matchCount = 0;
-            for (int i = 0; i < word.length(); i++) {
-                if (word.charAt(i) == letter) matchCount++;
-            }
+            int matchCount = matchesCountInSecretWord(word, letter);
 
             // Si no se ha encontrado la letra en la palabra secreta ni una vez
             if (matchCount == 0) {
@@ -69,10 +67,12 @@ void main() {
                 // Imprimir que no se ha encontrado la letra en la palabra secreta
                 printLetterNotFound(letter);
 
-                // Comprobar si está en la lista de letras que no están en la palabra secreta
+                // Comprobar si está en la lista de letras
+                // que no están en la palabra secreta
                 boolean hasBeenAdded = checkHasBeenAdded(notInSecretWordLetters, letter);
 
-                // Añadir la letra a la lista de letras no encontradas en la palabra secreta
+                // Añadir la letra
+                // a la lista de letras no encontradas en la palabra secreta
                 if (!hasBeenAdded) notInSecretWordLetters += letter;
 
                 // quitar una vida al jugador
@@ -91,8 +91,14 @@ void main() {
 
                 // Actualizar la palabra enmascarada
                 for (int i = 0; i < word.length(); i++) {
+                    // Si la letra i-ésima de la palabra
+                    // no es la letra que dijo el jugador,
+                    // seguir y probar con la siguiente i
                     if (word.charAt(i) != letter) continue;
+
                     // Descubrir la letra en la maskedWord
+                    // Sustituir la letra de la palabra enmascarada en la posición i (_)
+                    // por la letra que dijo el jugador
                     maskedWord = uncoverLetter(maskedWord, letter, i);
                 }
 
@@ -127,6 +133,8 @@ void main() {
     // Imprimir que has perdido si se te acabaron las vidas
     if (lives == 0) printNoLivesLeft();
 }
+
+
 
 
 /* Mensajes que imprime el programa  */
@@ -171,13 +179,14 @@ char askLetter() {
 }
 
 
-String createInitialMaskedWord(String word, char substitutionChar) {
+String createMaskedWord(String word, char substitutionChar) {
     String masked = "";
     for (int i = 0; i < word.length(); i++) {
         masked += substitutionChar;
     }
     return masked;
 }
+
 
 boolean checkHasBeenUsed(String usedLetters, char letter) {
     boolean found = false;
@@ -199,10 +208,19 @@ boolean checkHasBeenAdded(String notInWordLetters, char letter) {
     return found;
 }
 
+
+int matchesCountInSecretWord(String word, char letter) {
+    int matchCount = 0;
+    for (int i = 0; i < word.length(); i++) {
+        if (word.charAt(i) == letter) matchCount++;
+    }
+    return matchCount;
+}
+
+
 boolean checkWordFullyGuessed(String word, String maskedWord) {
     return word.equals(maskedWord);
 }
-
 
 /**
  * Otra forma de comprobar que la palabra ha sido descubierta
@@ -224,6 +242,8 @@ boolean checkSecretWordGuessed(String maskedWord, char maskedLetter) {
     }
     return isSecretWordGuessed;
 }
+
+
 
 String uncoverLetter(String maskedWord, char letter, int position) {
     String newMasked = "";

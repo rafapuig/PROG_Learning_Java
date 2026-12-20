@@ -1,16 +1,13 @@
 /**
- * En un videojuego, los jugadores lanzan un dado. El jugador que consigue la tirada más alta suma un punto.
+ * En un videojuego, los jugadores lanzan un dado.
+ * El jugador que consigue la tirada más alta suma un punto.
  * Después de 10 tiradas, el jugador con más puntos es el ganador.
  *
- * En esta versión utilizamos una búsqueda de la posición del valor máximo no repetido en un array de valores
- *
- * Lo usamos para reimplementar la función findWinnerBy
- *
- * ya que de lo que se trata es de encontrar la posición del máximo (tirada de dado, puntos) sin que haya empates,
- * es decir, que sea el máximo y sea único (no se repita)
+ * Al utilizar arrays,
+ * podemos usar un bucle que itera cada elemento del array (jugador, dado, puntos)
+ * en lugar de repetir el código para cada jugador
  *
  */
-
 
 int random(int minInclusive, int maxInclusive) {
     return (int) (Math.random() * (maxInclusive + 1 - minInclusive)) + minInclusive;
@@ -20,6 +17,7 @@ int rollDice() {
     return random(1, 6);
 }
 
+
 int rollPlayerDice(String player) {
     IO.println("Turno de " + player);
     IO.readln("Pulsa INTRO para lanzar el dado");
@@ -28,63 +26,9 @@ int rollPlayerDice(String player) {
     return dice;
 }
 
+
 void printPlayerPoints(String player, int points) {
     IO.println(player + " tiene " + points + " puntos");
-}
-
-
-
-int findMaxWithoutRepetitionBy(final int[] values) {
-
-    int max = Integer.MIN_VALUE;
-    int posicion = -1;
-
-    for (int i = 0; i < values.length; i++) {
-
-        if (values[i] <= max) continue; // Si no es mayor que el máximo continuamos con el siguiente
-
-        int contador = 0; // Vamos a contar cuantas veces aparece ese valor máximo
-        for (int j = 0; j < values.length; j++) {
-            if (values[j] == values[i]) contador++;
-        }
-
-        // Si solamente aparece una vez
-        if (contador == 1) {
-            max = values[i]; // Lo consideramos como nuevo máximo único
-            posicion = i; // y asignamos la posicion donde lo hemos encontrado
-        }
-
-    }
-    return posicion;
-}
-
-
-int findMaxWithRepetitionBy(final int[] values) {
-    int position = -1;
-    int max = Integer.MIN_VALUE;
-
-    for (int i = 0; i < values.length; i++) {
-        if (values[i] > max) {
-            max = values[i];
-            position = i;
-        }
-    }
-    return position;
-}
-
-int findMaxBy(final int[] values, boolean withoutRepetition) {
-    return withoutRepetition ?
-            findMaxWithoutRepetitionBy(values) :
-            findMaxWithRepetitionBy(values);
-}
-
-int findMaxByUnique(final int[] values) {
-    return findMaxBy(values, true);
-}
-
-
-int findWinnerBy(final int[] scores) {
-    return findMaxByUnique(scores);
 }
 
 
@@ -110,12 +54,17 @@ void main() {
         IO.println("Ronda " + ronda);
 
         // Lanzar los dados cada jugador en la ronda actual
-        for (int i = 0; i < NUM_PLAYERS; i++) {
+        for (int i = 0; i < NUM_PLAYERS ; i++) {
             playersDice[i] = rollPlayerDice(players[i]);
         }
 
         // Determinar el ganador de la ronda
-        int roundWinner = findWinnerBy(playersDice);
+        int roundWinner = -1; // No hay ganador -1
+        if (playersDice[0] > playersDice[1]) {
+            roundWinner = 0;
+        } else if (playersDice[0] < playersDice[1]) {
+            roundWinner = 1;
+        }
 
         // Imprimir el ganador de la ronda y actualizar los marcadores (2 tareas acopladas)
         if (roundWinner == -1) {
@@ -134,7 +83,12 @@ void main() {
     }
 
     // Determinar el ganador final del juego
-    int winner = findWinnerBy(playersPoints);
+    int winner = -1;
+    if (playersPoints[0] > playersPoints[1]) {
+        winner = 0;
+    } else if (playersPoints[0] < playersPoints[1]) {
+        winner = 1;
+    }
 
     // Imprimir el ganador
     if (winner == -1) {

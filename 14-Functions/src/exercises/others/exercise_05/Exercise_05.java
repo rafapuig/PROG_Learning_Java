@@ -1,25 +1,25 @@
 /**
- * En un videojuego, los jugadores lanzan un dado. El jugador que consigue la tirada más alta suma un punto.
+ * En un videojuego, los jugadores lanzan un dado.
+ * El jugador que consigue la tirada más alta suma un punto.
  * Después de 10 tiradas, el jugador con más puntos es el ganador.
  *
- * 1) Escribe una función con nombre random que acepte dos números, que serán el valor más alto y el más bajo que puede
- * generarse de manera aleatoria (los límites inclusivos del intervalo)
+ * 1) Escribe una función con nombre random que acepte dos números,
+ * que serán el valor más alto y el más bajo
+ * que puede generarse de manera aleatoria
+ * (los límites inclusivos del intervalo)
  *
- * 2) Escribe una función con nombre rollDice que devuelve un número aleatorio entre 1 y 6.
+ * 2) Escribe una función con nombre rollDice
+ * que devuelve un número aleatorio entre 1 y 6.
  */
 
 int random(int minInclusive, int maxInclusive) {
-    return (int) (Math.random() * (maxInclusive + 1 - minInclusive)) + minInclusive;
+    return (int) (Math.random() * (maxInclusive - minInclusive + 1)) + minInclusive;
 }
 
 /**
  * 6 es el número cantidad posible de resultados diferentes
  * 1 es el primer valor y más bajo posible
  */
-int rollDiceX() {
-    return (int) (Math.random() * 6) + 1;
-}
-
 int rollDice() {
     return random(1, 6);
 }
@@ -32,6 +32,7 @@ int rollPlayerDice(String player) {
     IO.println("Has sacado un " + dice);
     return dice;
 }
+
 
 void printPlayerPoints(String player, int points) {
     IO.println(player + " tiene " + points + " puntos");

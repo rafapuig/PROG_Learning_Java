@@ -26,7 +26,7 @@ void main() {
     final String word = askSecretWord();
 
     // Inicializar la palabra enmascarada
-    String maskedWord = createInitialMaskedWord(word, SUBSTITUTION_CHAR);
+    String maskedWord = createMaskedWord(word, SUBSTITUTION_CHAR);
 
     // Imprimir la palabra enmascarada
     printMaskedWord(maskedWord);
@@ -121,7 +121,7 @@ void main() {
     if (lives == 0) printNoLivesLeft();
 }
 
-
+//-------------------- MENSAJES SALIDA -------------------------------
 
 /* Mensajes que imprime el programa  */
 
@@ -130,11 +130,14 @@ void printUsedLetter(char letter) {
 }
 
 void printLetterNotFound(char letter) {
-    IO.println("No se ha encontrado la letra '" + letter + "' en la palabra secreta");
+    IO.println("No se ha encontrado la letra '" + letter +
+            "' en la palabra secreta");
 }
 
 void printTimesLetterFound(int matchCount, char letter) {
-    IO.println("Se ha" + (matchCount > 1 ? "n" : "") + " encontrado " + matchCount + " " + letter + (matchCount > 1 ? "'s" : ""));
+    IO.println("Se ha" + (matchCount > 1 ? "n" : "") +
+            " encontrado " + matchCount + " " +
+            letter + (matchCount > 1 ? "'s" : ""));
 }
 
 void printSecretWordGuessed() {
@@ -154,18 +157,43 @@ void printNoLivesLeft() {
 }
 
 
+//----------- ENTRADA DEL USUARIO --------------------------------------
 
 String askSecretWord() {
-    return IO.readln("Dime la palabra secreta a adivinar: ");
+    do {
+        String input = IO.readln("Dime la palabra secreta a adivinar: ");
+
+        if (input == null || input.length() == 0) {
+            IO.println("No has introducido nada");
+            continue;
+        }
+        return input;
+
+    } while (true);
 }
 
 char askLetter() {
-    String input = IO.readln("Dime una letra: ");
-    return input.charAt(0);
+    do {
+        String input = IO.readln("Dime una letra: ");
+
+        if(input.length() == 0) {
+            IO.println("Introduce una letra!");
+            continue;
+        }
+
+        if(input.length() >= 1) {
+            IO.println("Introduce una sola letra!");
+            continue;
+        }
+        // Llegados aquí la entrada tiene una sola letra
+        return input.charAt(0);
+
+    } while (true);
 }
 
+//-------------------------- REPLACE ----------------------------------
 
-String replace(String text, char character) {
+String replaceConcatImpl(String text, char character) {
     String result = "";
     for (int i = 0; i < text.length(); i++) {
         result += character;
@@ -192,11 +220,11 @@ String replaceStringBuilderImplOptimization2(String text, char character) {
 }
 
 
-String replace(String text, char character, boolean replaceSpaces) {
+String replaceConcatImpl(String text, char character, boolean replaceSpaces) {
     final char space = ' ';
     String result = "";
     for (int i = 0; i < text.length(); i++) {
-        if (replaceSpaces && text.charAt(i) == space) result += space;
+        if (!replaceSpaces && text.charAt(i) == space) result += space;
         else  result += character;
     }
     return result;
@@ -206,26 +234,26 @@ String replaceStringBuilderImpl(String text, char character, boolean replaceSpac
     final char space = ' ';
     StringBuilder result = new StringBuilder();
     for (int i = 0; i < text.length(); i++) {
-        if (replaceSpaces && text.charAt(i) == space) result.append(space);
+        if (!replaceSpaces && text.charAt(i) == space) result.append(space);
         else  result.append(character);
     }
     return result.toString();
 }
 
-
-String createInitialMaskedWord(String word, char substitutionChar) {
-    return replaceStringBuilderImpl(word, substitutionChar, true);
+String replace(String text, char character, boolean replaceSpaces) {
+    return replaceStringBuilderImpl(text, character, replaceSpaces);
 }
 
 
-/**
- * contains
- * Busca el carácter letter en la String text y devuelve true si al menos encuentra una vez el carácter
- * @param text
- * @param letter
- * @return
- */
-boolean contains_v1(String text, char letter) {
+String createMaskedWord(String word, char substitutionChar) {
+    return replace(word, substitutionChar, false);
+}
+
+
+// -------------------- CONTAINS -----------------------------------------
+
+
+boolean containsContinueImpl(String text, char letter) {
     boolean found = false;
     for (int i = 0; i < text.length(); i++) {
         if (letter != text.charAt(i)) continue;
@@ -235,11 +263,34 @@ boolean contains_v1(String text, char letter) {
     return found;
 }
 
-boolean contains(String text, char letter) {
+boolean containsBreakImpl(String text, char letter) {
+    boolean found = false;
+    for (int i = 0; i < text.length(); i++) {
+        if (letter == text.charAt(i)) {
+            found = true;
+            break;
+        }
+    }
+    return found;
+}
+
+
+boolean containsReturnImpl(String text, char letter) {
     for (int i = 0; i < text.length(); i++) {
         if (letter == text.charAt(i)) return true;
     }
     return false;
+}
+
+/**
+ * Busca el carácter letter en la String text
+ * y devuelve true si al menos encuentra una vez el carácter
+ * @param text
+ * @param letter
+ * @return
+ */
+boolean contains(String text, char letter) {
+    return containsReturnImpl(text, letter);
 }
 
 boolean checkHasBeenUsed(String usedLetters, char letter) {
@@ -249,6 +300,8 @@ boolean checkHasBeenUsed(String usedLetters, char letter) {
 boolean checkHasBeenAdded(String notInWordLetters, char letter) {
     return contains(notInWordLetters, letter);
 }
+
+//-----------------COUNT OCCURRENCES -------------------------------------
 
 int matchesCount(String text, char character) {
     int matches = 0;
@@ -263,7 +316,28 @@ int matchesCountInSecretWord(String word, char letter) {
 }
 
 
-String replaceAt(String text, char character, int index) {
+//-------------------------------------------------------------------------
+
+boolean checkWordFullyGuessed(String word, String maskedWord) {
+    return word.equals(maskedWord);
+}
+
+/**
+ * Ahora usamos la función conntains
+ * pasándole el carácter maskedLetter
+ * Si lo no contiene querrá decir que la palabra ha sido completamente descubierta
+ * @param maskedWord
+ * @param maskedLetter
+ * @return
+ */
+boolean checkSecretWordGuessed(String maskedWord, char maskedLetter) {
+    return !contains(maskedWord, maskedLetter);
+}
+
+
+// ----.-------------- REPLACE_AT ----------------------------------------
+
+String replaceAtConcatImpl(String text, char character, int index) {
     String result = "";
     for (int i = 0; i < text.length(); i++) {
         if (i != index) result += text.charAt(i);
@@ -281,9 +355,28 @@ String replaceAtStringBuilderImpl(String text, char character, int index) {
     return result.toString();
 }
 
-String uncoverLetter(String maskedWord, char letter, int position) {
-    return replaceAtStringBuilderImpl(maskedWord, letter, position);
+/**
+ * Reemplaza en un texto dado
+ * el carácter que se encuentra en la posición dada por index
+ * por el carácter dado por character
+ * @param text texto donde se reemplaza el carácter
+ * @param character carácter de reemplazo
+ * @param index posición en el texto donde reemplazar
+ * @return una nueva cadena con el carácter reemplazada
+ */
+String replaceAt(String text, char character, int index) {
+    return replaceAtStringBuilderImpl(text, character, index);
 }
+
+
+/**
+ * uncoverLetter hace uso de (delega en) replaceAt
+ */
+String uncoverLetter(String maskedWord, char letter, int position) {
+    return replaceAt(maskedWord, letter, position);
+}
+
+//--------------------------------------------------------------------------
 
 /**
  * uncoverMaskedLetterInefficient
@@ -291,16 +384,22 @@ String uncoverLetter(String maskedWord, char letter, int position) {
  * en cada posición en la que encuentra el carácter letter en el String word
  *
  * Es ineficiente porque se apoya en la función uncoverLetter
- * y esto implica crear una nueva versión de la palabra enmascarada cada vez que se encuentra
- * una aparición de la letra en word
+ * y esto implica crear una nueva versión de la palabra enmascarada
+ * cada vez que se encuentra una aparición de la letra en word
  * @param maskedWord
  * @param word
  * @param letter
  * @return
  */
-String uncoverMaskedLetterInefficient(String maskedWord, String word, char letter) {
+String uncoverMaskedLetterInefficientImpl(
+        String maskedWord, String word, char letter
+) {
     for (int i = 0; i < word.length(); i++) {
+        // Si en la posición i-esima
+        // la letra en esa posición no es la misma que buscamos
+        // continuar con la siguiente posición
         if (word.charAt(i) != letter) continue;
+
         // Descubrir la letra en la maskedWord
         maskedWord = uncoverLetter(maskedWord, letter, i);
     }
@@ -313,15 +412,18 @@ String uncoverMaskedLetterInefficient(String maskedWord, String word, char lette
  * Sustituye el carácter en la maskedWord por el carácter letter
  * en cada posición en la que encuentra el carácter letter en el String word
  *
- * Al contrario que uncoverMaskedLetterInefficient
- * no crea una nueva palabra enmascarada cada vez que sustituye una aparición de la letra letter en word
+ * Al contrario que uncoverMaskedLetterInefficientImpl
+ * no crea una nueva palabra enmascarada
+ * cada vez que sustituye una aparición de la letra letter en word
  * Crea directamente la palabra enmascarada resultante final de manera directa
  * @param maskedWord
  * @param word
  * @param letter
  * @return
  */
-String unmaskLetterDirectly(String maskedWord, String word, char letter) {
+String unmaskLetterDirectlyConcatImpl(
+        String maskedWord, String word, char letter
+) {
     String result = "";
     for (int i = 0; i < word.length(); i++) {
         if (word.charAt(i) != letter) result += maskedWord.charAt(i);
@@ -346,7 +448,9 @@ String unmaskLetterDirectly(String maskedWord, String word, char letter) {
  * @param letter
  * @return
  */
-String unmaskLetterDirectlyStringBuilderImpl(String maskedWord, String word, char letter) {
+String unmaskLetterDirectlyStringBuilderImpl(
+        String maskedWord, String word, char letter
+) {
     StringBuilder result = new StringBuilder();
     for (int i = 0; i < word.length(); i++) {
         if (word.charAt(i) != letter) result.append(maskedWord.charAt(i));
@@ -355,6 +459,14 @@ String unmaskLetterDirectlyStringBuilderImpl(String maskedWord, String word, cha
     return result.toString();
 }
 
+/**
+ * Sustituye el carácter en la maskedWord por el carácter letter
+ * en cada posición en la que encuentra el carácter letter en el String word
+ * @param maskedWord
+ * @param word
+ * @param letter
+ * @return
+ */
 String unmaskLetter(String maskedWord, String word, char letter) {
     return unmaskLetterDirectlyStringBuilderImpl(maskedWord, word, letter);
 }
@@ -365,33 +477,17 @@ String uncoverMaskedLetter(String maskedWord, String word, char letter) {
 }
 
 
-
-boolean checkWordFullyGuessed(String word, String maskedWord) {
-    return word.equals(maskedWord);
-    //return contains(maskedWord, '_');
-}
-
-
-/**
- * Ahora usamos la función conntains
- * pasándole el carácter maskedLetter
- * Si lo no contiene querrá decir que la palabra ha sido completamente descubierta
- * @param maskedWord
- * @param maskedLetter
- * @return
- */
-boolean checkSecretWordGuessed(String maskedWord, char maskedLetter) {
-    return !contains(maskedWord, maskedLetter);
-}
-
+// ---------------------------------------------------------------------------
 
 /**
  * Función de utilidad genérica para imprimir los caracteres de un String
  * separados entre sí por el separador
+ * (Esta versión lo hace mediante llamadas sucesivas a la IO
+ * llamando a IO.print carácter a carácter)
  * @param text
  * @param separator
  */
-void printCharacters_v1(String text, String separator) {
+void printCharactersIOImpl(String text, String separator) {
     for (int i = 0; i < text.length(); i++) {
         if (i != 0) IO.print(separator);
         IO.print(text.charAt(i));
@@ -401,11 +497,13 @@ void printCharacters_v1(String text, String separator) {
 
 /**
  * Función de utilidad genérica para imprimir los caracteres de un String
- * separados entre sí por el separador (sola una llamada final al método de I/O println)
+ * separados entre sí por el separador
+ * (sola una llamada final al método de I/O println)
+ * Se usa la concatenación de cadenas
  * @param text
  * @param separator
  */
-void printCharacters(String text, String separator) {
+void printCharactersConcatImpl(String text, String separator) {
     String result = "";
     for (int i = 0; i < text.length(); i++) {
         if (i != 0) result += separator;
@@ -416,12 +514,13 @@ void printCharacters(String text, String separator) {
 
 /**
  * Función de utilidad genérica para imprimir los caracteres de un String
- * separados entre sí por el separador (sola una llamada final al método de I/O println)
+ * separados entre sí por el separador
+ * (sola una llamada final al método de I/O println)
  * Y optimizada por usar StringBuilder
  * @param text
  * @param separator
  */
-void printCharactersStringBuilderImplementation(String text, String separator) {
+void printCharactersStringBuilderImpl(String text, String separator) {
     StringBuilder result = new StringBuilder();
     for (int i = 0; i < text.length(); i++) {
         if (i != 0) result.append(separator);
@@ -431,10 +530,24 @@ void printCharactersStringBuilderImplementation(String text, String separator) {
 }
 
 
+/**
+ * Función de utilidad genérica para imprimir los caracteres de un String
+ * separados entre sí por el separador
+ * @param text texto a imprimir
+ * @param separator texto usado como separador de caracteres del texto
+ */
+void printCharacters(String text, String separator) {
+    printCharactersStringBuilderImpl(text, separator);
+}
+
+
+
+
 void printNotInSecretWordLetters(String notInSecretWordLetters) {
     IO.print("Letras que no están: ");
     printCharacters(notInSecretWordLetters, ", ");
 }
+
 
 void printMaskedWord(String maskedWord) {
     printCharacters(maskedWord, " ");

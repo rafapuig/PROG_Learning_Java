@@ -1,20 +1,22 @@
 /**
- * En un videojuego, los jugadores lanzan un dado. El jugador que consigue la tirada más alta suma un punto.
+ * En un videojuego, los jugadores lanzan un dado.
+ * El jugador que consigue la tirada más alta suma un punto.
  * Después de 10 tiradas, el jugador con más puntos es el ganador.
  *
  * En este código vamos a hacer una transición desde la versión sin arrays,
+ * a una versión que en lugar de crear una variable
+ * para cada jugador, su dado y sus puntos,
+ * crea un array de jugadores, uno de dados y otro de puntos.
  *
- * a una versión que en lugar de crear una variable para cada jugador, su dado y  sus puntos.
- *
- * Crea un array de jugadores, uno de dados y otro de puntos.
- *
- * Pero todavía no saca partido de la indexación de los array que permite iterarlos.
+ * Pero todavía no saca partido de la indexación de los array
+ * que permite iterarlos.
  */
 
 
 int random(int minInclusive, int maxInclusive) {
     return (int) (Math.random() * (maxInclusive + 1 - minInclusive)) + minInclusive;
 }
+
 
 int rollDice() {
     return random(1, 6);
@@ -28,6 +30,7 @@ int rollPlayerDice(String player) {
     IO.println("Has sacado un " + dice);
     return dice;
 }
+
 
 void printPlayerPoints(String player, int points) {
     IO.println(player + " tiene " + points + " puntos");

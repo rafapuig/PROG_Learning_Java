@@ -1,5 +1,6 @@
 /**
- * Escribe un método con nombre sumRecursive que acepte un número entero mediante un parámetro de entrada
+ * Escribe un método con nombre sumRecursive
+ * que acepte un número entero mediante un parámetro de entrada
  * y devuelva la suma de los números desde el 1 hasta ese número incluido.
  *
  * Escribe un programa que pida al usuario un numero positivo y haciendo uso del método anterior

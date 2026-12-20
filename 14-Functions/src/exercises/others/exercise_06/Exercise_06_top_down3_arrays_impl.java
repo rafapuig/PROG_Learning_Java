@@ -29,7 +29,7 @@ String askSecretWord() {
 }
 
 
-String createInitialMaskedWord(String word) {
+String createMaskedWord(String word) {
     char[] maskedWordChars = new char[word.length()];
     for (int i = 0; i < maskedWordChars.length; i++) {
         maskedWordChars[i] = '_';
@@ -162,7 +162,7 @@ void initializeSecretWord() {
 
 
 void initializePlayWord() {
-    maskedWord = createInitialMaskedWord(secretWord);
+    maskedWord = createMaskedWord(secretWord);
 }
 
 

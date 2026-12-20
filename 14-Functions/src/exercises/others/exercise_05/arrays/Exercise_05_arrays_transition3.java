@@ -1,13 +1,18 @@
 /**
- * En un videojuego, los jugadores lanzan un dado. El jugador que consigue la tirada más alta suma un punto.
+ * En un videojuego, los jugadores lanzan un dado.
+ * El jugador que consigue la tirada más alta suma un punto.
  * Después de 10 tiradas, el jugador con más puntos es el ganador.
  *
+ * Creamos:
+ * - printRoundWinner
+ * - printFinalWinner
  */
 
 
 int random(int minInclusive, int maxInclusive) {
     return (int) (Math.random() * (maxInclusive + 1 - minInclusive)) + minInclusive;
 }
+
 
 int rollDice() {
     return random(1, 6);
@@ -21,6 +26,7 @@ int rollPlayerDice(String player) {
     IO.println("Has sacado un " + dice);
     return dice;
 }
+
 
 void printPlayerPoints(String player, int points) {
     IO.println(player + " tiene " + points + " puntos");
@@ -37,6 +43,18 @@ int findWinner(final int[] scores) {
     return winner;
 }
 
+
+void printRoundWinner(int roundWinner) {
+    //int roundWinner = findWinner(playersDice); // Bajaría la cohesion
+    if (roundWinner == -1) {
+        IO.println("La ronda acaba en empate");
+    } else {
+        IO.println("Gana la ronda " + players[roundWinner]);
+        //playersPoints[roundWinner]++; // Bajaría la cohesion
+    }
+}
+
+
 void printFinalWinner() {
     int finalWinner = findWinner(playersPoints);
     if (finalWinner == -1) {
@@ -46,15 +64,7 @@ void printFinalWinner() {
     }
 }
 
-void printRoundWinner(int roundWinner) {
-    //int roundWinner = findWinner(playersDice);
-    if (roundWinner == -1) {
-        IO.println("La ronda acaba en empate");
-    } else {
-        IO.println("Gana la ronda " + players[roundWinner]);
-        //playersPoints[roundWinner]++;
-    }
-}
+
 
 final int NUM_PLAYERS = 2;
 String[] players = new String[NUM_PLAYERS];

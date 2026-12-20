@@ -4,7 +4,8 @@
  * Usando la función charAt de los String
  *
  * En esta versión
- * mantenemos una máscara que indica si el carácter ha sido desvelado (clear) o todavía no (masked)
+ * mantenemos una máscara que indica si el carácter ha sido desvelado (clear)
+ * o todavía no (masked)
  */
 
 void main() {
@@ -59,7 +60,8 @@ void main() {
 
         // Si la letra ya ha sido usada
         if (hasBeenUsedLetter) {
-            // Imprimir que ya ha sido usada anteriormente y que el jugador pierde una vida
+            // Imprimir que ya ha sido usada anteriormente
+            // y que el jugador pierde una vida
             IO.println("La letra '" + letter + "' ya ha sido usada!");
 
             // Restar una vida al jugador
@@ -86,9 +88,11 @@ void main() {
             if (matchCount == 0) {
 
                 // Imprimir que no se ha encontrado la letra en la palabra secreta
-                IO.println("No se ha encontrado la letra '" + letter + "' en la palabra secreta");
+                IO.println("No se ha encontrado la letra '" + letter + "' " +
+                        "en la palabra secreta");
 
-                // Comprobar si está en la lista de letras que no están en la palabra secreta
+                // Comprobar si está en la lista de letras
+                // que no están en la palabra secreta
                 boolean hasBeenAdded = false;
                 for (int i = 0; i < notInSecretWordLetters.length(); i++) {
                     if (notInSecretWordLetters.charAt(i) != letter) continue;
@@ -96,7 +100,8 @@ void main() {
                     break;
                 }
 
-                // Añadir la letra a la lista de letras no encontradas en la palabra secreta
+                // Añadir la letra
+                // a la lista de letras no encontradas en la palabra secreta
                 if (!hasBeenAdded) notInSecretWordLetters += letter;
 
                 // quitar una vida al jugador
@@ -111,13 +116,16 @@ void main() {
             } else { // Sí se ha encontrado la letra al menos una vez
 
                 //Imprimir cuantas veces se ha encontrado la letra
-                IO.println("Se ha" + (matchCount > 1 ? "n" : "") + " encontrado " + matchCount + " " + letter + (matchCount > 1 ? "'s" : ""));
+                IO.println("Se ha" + (matchCount > 1 ? "n" : "") +
+                        " encontrado " + matchCount + " " +
+                        letter + (matchCount > 1 ? "'s" : ""));
 
                 // Actualizar la máscara
                 String newMask = "";
                 for (int i = 0; i < word.length(); i++) {
                     // Descubrir la letra en la máscara
-                    // Sustituir el '*' por el ' ' si la letra se encuentra en esa posición en la palabra
+                    // Sustituir el '*' por el ' '
+                    // si la letra se encuentra en esa posición en la palabra
                     if (word.charAt(i) == letter) newMask += CLEAR_CHAR;
                     else newMask += mask.charAt(i);
                 }

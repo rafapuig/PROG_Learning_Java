@@ -1,14 +1,15 @@
 /**
- * En un videojuego, los jugadores lanzan un dado. El jugador que consigue la tirada más alta suma un punto.
+ * En un videojuego, los jugadores lanzan un dado.
+ * El jugador que consigue la tirada más alta suma un punto.
  * Después de 10 tiradas, el jugador con más puntos es el ganador.
- *
+ * <p>
  * En esta versión realizamos un top down
- *
- * con métodos que solo utilizan datos recibidos mediante parámetros de entrada
+ * <p>
+ * Con métodos que solo utilizan datos recibidos mediante parámetros de entrada.
  */
 
 int random(int minInclusive, int maxInclusive) {
-    return (int) (Math.random() * (maxInclusive + 1 - minInclusive)) + minInclusive;
+    return (int) (Math.random() * (maxInclusive - minInclusive + 1)) + minInclusive;
 }
 
 
@@ -31,7 +32,10 @@ void printPlayerPoints(String player, int points) {
 }
 
 
-void printRoundWinner(String player1, int player1Dice, String player2, int player2Dice) {
+void printRoundWinner(
+        String player1, int player1Dice,
+        String player2, int player2Dice
+) {
     if (player1Dice > player2Dice) {
         IO.println("Gana la ronda " + player1);
     } else if (player1Dice < player2Dice) {
@@ -42,7 +46,10 @@ void printRoundWinner(String player1, int player1Dice, String player2, int playe
 }
 
 
-void printPlayersScore(String player1, int player1Points, String player2, int player2Points) {
+void printPlayersScore(
+        String player1, int player1Points,
+        String player2, int player2Points
+) {
     IO.println();
     printPlayerPoints(player1, player1Points);
     printPlayerPoints(player2, player2Points);
@@ -50,10 +57,13 @@ void printPlayersScore(String player1, int player1Points, String player2, int pl
 }
 
 
-void printFinalWinner(int player1Points, int player2Points, String player1, String player2) {
+void printFinalWinner(
+        String player1, int player1Points,
+        String player2, int player2Points
+) {
     if (player1Points > player2Points) {
         IO.println("Ganador: " + player1);
-    } else if (player1Points < player2Points)  {
+    } else if (player1Points < player2Points) {
         IO.println("Ganador: " + player2);
     } else {
         IO.println("Empate a puntos");
@@ -89,5 +99,5 @@ void main() {
         printPlayersScore(player1, player1Points, player2, player2Points);
     }
 
-    printFinalWinner(player1Points, player2Points, player1, player2);
+    printFinalWinner(player1, player1Points, player2, player2Points);
 }

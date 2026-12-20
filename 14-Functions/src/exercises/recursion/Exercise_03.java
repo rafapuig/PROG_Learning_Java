@@ -1,17 +1,24 @@
 /**
- * 1) Escribe una función iterativa con nombre factorial que recibe un valor double como argumento
+ * 1) Escribe una función iterativa con nombre factorial
+ * que recibe un valor double como argumento
  * y calcula y devuelve su factorial.
- * (El factorial de un número n es el resultado de multiplicar todos los números desde 1 hasta n)
- * <p>
- * 2) Usando la función factorial, escribe una función iterativa de nombre sine que calcule y devuelva
- * el valor del seno de un ángulo expresado en radianes usando la serie de Taylor.
- * <p>
+ * (El factorial de un número n
+ * es el resultado de multiplicar todos los números desde 1 hasta n)
+ *
+ * 2) Usando la función factorial,
+ * escribe una función iterativa de nombre sine que calcule y devuelva
+ * el valor del seno de un ángulo
+ * expresado en radianes usando la serie de Taylor.
+ *
  * seno(x) = x - x^3/3! + x^5/5! - x^7/7! + ...
- * <p>
+ *
  * Pista : x^1/1! = x
  *
- * 3) Escribe una función con nombre degreesToRadians que acepte un ángulo expresado en grados
- * mediante un parámetro de entrada degrees de tipo double y devuelva su valor equivalente en radianes
+ * 3) Escribe una función con nombre degreesToRadians
+ * que acepte un ángulo expresado en grados
+ * mediante un parámetro de entrada degrees de tipo double
+ * y devuelva su valor equivalente en radianes
+ *
  *  2 * PI = 360º
  *     r   =   xº
  *
@@ -19,9 +26,12 @@
  */
 
 /**
- * Número máximo del que se puede calcular el valor del factorial mediante el tipo double
+ * Número máximo
+ * del que se puede calcular el valor del factorial
+ * mediante el tipo double
  */
 final int MAX_FACTORIAL_N = 170;
+
 
 double factorial(double number) {
     double result = 1.0;

@@ -1,11 +1,18 @@
 /**
- * En un videojuego, los jugadores lanzan un dado. El jugador que consigue la tirada más alta suma un punto.
+ * En un videojuego, los jugadores lanzan un dado.
+ * El jugador que consigue la tirada más alta suma un punto.
  * Después de 10 tiradas, el jugador con más puntos es el ganador.
  *
- * Determinamos el ganador de cada ronda y el ganador final
- * con la función findWinnerBy
+ * En esta versión
+ * utilizamos una búsqueda de la posición del valor máximo no repetido
+ * en un array de valores.
+ *
+ * Lo usamos para reimplementar la función findWinnerBy.
+ *
+ * ya que de lo que se trata es de encontrar la posición del máximo
+ * (tirada de dado, puntos) sin que haya empates,
+ * es decir, que sea el máximo y sea único (no se repita)
  */
-
 
 int random(int minInclusive, int maxInclusive) {
     return (int) (Math.random() * (maxInclusive + 1 - minInclusive)) + minInclusive;
@@ -15,6 +22,7 @@ int rollDice() {
     return random(1, 6);
 }
 
+
 int rollPlayerDice(String player) {
     IO.println("Turno de " + player);
     IO.readln("Pulsa INTRO para lanzar el dado");
@@ -23,20 +31,67 @@ int rollPlayerDice(String player) {
     return dice;
 }
 
+
 void printPlayerPoints(String player, int points) {
     IO.println(player + " tiene " + points + " puntos");
 }
 
 
-int findWinnerBy(final int[] scores) {
-    int winner = -1; // No hay ganador -1
-    if (scores[0] > scores[1]) {
-        winner = 0;
-    } else if (scores[0] < scores[1]) {
-        winner = 1;
+
+int findMaxWithoutRepetitionBy(final int[] values) {
+
+    int max = Integer.MIN_VALUE;
+    int posicion = -1;
+
+    for (int i = 0; i < values.length; i++) {
+
+        // Si no es mayor que el máximo continuamos con el siguiente
+        if (values[i] <= max) continue;
+
+        int contador = 0; // Vamos a contar cuantas veces aparece ese valor máximo
+        for (int j = 0; j < values.length; j++) {
+            if (values[j] == values[i]) contador++;
+        }
+
+        // Si solamente aparece una vez
+        if (contador == 1) {
+            max = values[i]; // Lo consideramos como nuevo máximo único
+            posicion = i; // y asignamos la posicion donde lo hemos encontrado
+        }
+
     }
-    return winner;
+    return posicion;
 }
+
+
+int findMaxWithRepetitionBy(final int[] values) {
+    int position = -1;
+    int max = Integer.MIN_VALUE;
+
+    for (int i = 0; i < values.length; i++) {
+        if (values[i] > max) {
+            max = values[i];
+            position = i;
+        }
+    }
+    return position;
+}
+
+int findMaxBy(final int[] values, boolean withoutRepetition) {
+    return withoutRepetition ?
+            findMaxWithoutRepetitionBy(values) :
+            findMaxWithRepetitionBy(values);
+}
+
+int findMaxByUnique(final int[] values) {
+    return findMaxBy(values, true);
+}
+
+
+int findWinnerBy(final int[] scores) {
+    return findMaxByUnique(scores);
+}
+
 
 void main() {
 

@@ -1,19 +1,22 @@
 /**
- * En un videojuego, los jugadores lanzan un dado. El jugador que consigue la tirada más alta suma un punto.
+ * En un videojuego, los jugadores lanzan un dado.
+ * El jugador que consigue la tirada más alta suma un punto.
  * Después de 10 tiradas, el jugador con más puntos es el ganador.
  *
- * Al utilizar arrays, podemos usar un bucle que itera cada elemento del array (jugador, dado, puntos)
- * en lugar de repetir el código para cada jugador
- *
+ * Determinamos el ganador de cada ronda y el ganador final
+ * con la función findWinnerBy
  */
+
 
 int random(int minInclusive, int maxInclusive) {
     return (int) (Math.random() * (maxInclusive + 1 - minInclusive)) + minInclusive;
 }
 
+
 int rollDice() {
     return random(1, 6);
 }
+
 
 int rollPlayerDice(String player) {
     IO.println("Turno de " + player);
@@ -23,8 +26,20 @@ int rollPlayerDice(String player) {
     return dice;
 }
 
+
 void printPlayerPoints(String player, int points) {
     IO.println(player + " tiene " + points + " puntos");
+}
+
+
+int findWinnerBy(final int[] scores) {
+    int winner = -1; // No hay ganador -1
+    if (scores[0] > scores[1]) {
+        winner = 0;
+    } else if (scores[0] < scores[1]) {
+        winner = 1;
+    }
+    return winner;
 }
 
 
@@ -50,17 +65,12 @@ void main() {
         IO.println("Ronda " + ronda);
 
         // Lanzar los dados cada jugador en la ronda actual
-        for (int i = 0; i < NUM_PLAYERS ; i++) {
+        for (int i = 0; i < NUM_PLAYERS; i++) {
             playersDice[i] = rollPlayerDice(players[i]);
         }
 
         // Determinar el ganador de la ronda
-        int roundWinner = -1; // No hay ganador -1
-        if (playersDice[0] > playersDice[1]) {
-            roundWinner = 0;
-        } else if (playersDice[0] < playersDice[1]) {
-            roundWinner = 1;
-        }
+        int roundWinner = findWinnerBy(playersDice);
 
         // Imprimir el ganador de la ronda y actualizar los marcadores (2 tareas acopladas)
         if (roundWinner == -1) {
@@ -79,12 +89,7 @@ void main() {
     }
 
     // Determinar el ganador final del juego
-    int winner = -1;
-    if (playersPoints[0] > playersPoints[1]) {
-        winner = 0;
-    } else if (playersPoints[0] < playersPoints[1]) {
-        winner = 1;
-    }
+    int winner = findWinnerBy(playersPoints);
 
     // Imprimir el ganador
     if (winner == -1) {

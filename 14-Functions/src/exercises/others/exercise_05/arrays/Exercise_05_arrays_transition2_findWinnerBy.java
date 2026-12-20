@@ -1,16 +1,18 @@
 /**
- * En un videojuego, los jugadores lanzan un dado. El jugador que consigue la tirada más alta suma un punto.
+ * En un videojuego, los jugadores lanzan un dado.
+ * El jugador que consigue la tirada más alta suma un punto.
  * Después de 10 tiradas, el jugador con más puntos es el ganador.
  *
  * En la transición 2:
  *
  * - Escribimos la función findWinnerBy
  *
- *      Esta función la usamos para determinar quien ha ganado una ronda y quien ha ganado al final del juego.
+ *      Esta función la usamos para determinar
+ *      quien ha ganado una ronda
+ *      y quien ha ganado al final del juego.
  *
  *
  */
-
 
 int random(int minInclusive, int maxInclusive) {
     return (int) (Math.random() * (maxInclusive + 1 - minInclusive)) + minInclusive;
@@ -29,11 +31,15 @@ int rollPlayerDice(String player) {
     return dice;
 }
 
+
 void printPlayerPoints(String player, int points) {
     IO.println(player + " tiene " + points + " puntos");
 }
 
-
+/**
+ * Encontrar quien es el ganador
+ * a partir de un array de puntuaciones
+ */
 int findWinnerBy(final int[] scores) {
     int winner = -1; // No hay ganador -1
     if (scores[0] > scores[1]) {
@@ -43,6 +49,7 @@ int findWinnerBy(final int[] scores) {
     }
     return winner;
 }
+
 
 void main() {
 

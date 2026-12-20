@@ -1,8 +1,9 @@
-import static exercises.others.exercise_05.helpers.Helpers.findMaxBy;
-import static exercises.others.exercise_05.helpers.Helpers.random;
+import static exercises.others.exercise_05.arrays.helpers.Helpers.findMaxBy;
+import static exercises.others.exercise_05.arrays.helpers.Helpers.random;
 
 /**
- * En un videojuego, los jugadores lanzan un dado. El jugador que consigue la tirada más alta suma un punto.
+ * En un videojuego, los jugadores lanzan un dado.
+ * El jugador que consigue la tirada más alta suma un punto.
  * Después de 10 tiradas, el jugador con más puntos es el ganador.
  *
  * Realizar una refactorización a un diseño top-down
@@ -10,7 +11,8 @@ import static exercises.others.exercise_05.helpers.Helpers.random;
  * Desde mayor grado de abstracción de detalle (tareas de alto nivel de abstracción) top
  * hasta mayor detalle (tareas de bajo nivel de abstracción) down
  *
- * Prácticamente se corresponde con crear un método por cada comentario que explicaba qué hacían un grupo de instrucciones
+ * Prácticamente se corresponde con crear un método
+ * por cada comentario que explicaba qué hacían un grupo de instrucciones
  * (auto-documentación del código como consecuencia del top-down)
  *
  */

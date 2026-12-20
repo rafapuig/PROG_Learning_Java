@@ -30,7 +30,7 @@ void main() {
         maskedWord += SUBSTITUTION_CHAR;
     }
 
-    // Imprimir la palabra enmascarada
+    // Imprimir la palabra enmascarada (con espacios intermedios)
     for (int i = 0; i < maskedWord.length(); i++) {
         if (i > 0) IO.print(" ");
         IO.print(maskedWord.charAt(i));
@@ -53,7 +53,8 @@ void main() {
 
         // Si la letra ya ha sido usada
         if (hasBeenUsedLetter) {
-            // Imprimir que ya ha sido usada anteriormente y que el jugador pierde una vida
+            // Imprimir que ya ha sido usada anteriormente
+            // y que el jugador pierde una vida
             IO.println("La letra '" + letter + "' ya ha sido usada!");
 
             // Restar una vida al jugador
@@ -80,9 +81,11 @@ void main() {
             if (matchCount == 0) {
 
                 // Imprimir que no se ha encontrado la letra en la palabra secreta
-                IO.println("No se ha encontrado la letra '" + letter + "' en la palabra secreta");
+                IO.println("No se ha encontrado la letra '" + letter + "' " +
+                        "en la palabra secreta");
 
-                // Comprobar si está en la lista de letras que no están en la palabra secreta
+                // Comprobar si está en la lista de letras
+                // que no están en la palabra secreta
                 boolean hasBeenAdded = false;
                 for (int i = 0; i < notInSecretWordLetters.length(); i++) {
                     if (notInSecretWordLetters.charAt(i) != letter) continue;
@@ -90,7 +93,8 @@ void main() {
                     break;
                 }
 
-                // Añadir la letra a la lista de letras no encontradas en la palabra secreta
+                // Añadir la letra
+                // a la lista de letras no encontradas en la palabra secreta
                 if (!hasBeenAdded) notInSecretWordLetters += letter;
 
                 // quitar una vida al jugador
@@ -105,7 +109,9 @@ void main() {
             } else { // Sí se ha encontrado la letra al menos una vez
 
                 //Imprimir cuantas veces se ha encontrado la letra
-                IO.println("Se ha" + (matchCount > 1 ? "n" : "") + " encontrado " + matchCount + " " + letter + (matchCount > 1 ? "'s" : ""));
+                IO.println("Se ha" + (matchCount > 1 ? "n" : "") +
+                        " encontrado " + matchCount + " " +
+                        letter + (matchCount > 1 ? "'s" : ""));
 
                 // Actualizar la palabra enmascarada
                 for (int i = 0; i < word.length(); i++) {

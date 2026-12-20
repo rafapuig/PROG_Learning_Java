@@ -1,5 +1,6 @@
 /**
- * En un videojuego, los jugadores lanzan un dado. El jugador que consigue la tirada más alta suma un punto.
+ * En un videojuego, los jugadores lanzan un dado.
+ * El jugador que consigue la tirada más alta suma un punto.
  * Después de 10 tiradas, el jugador con más puntos es el ganador.
  *
  * En esta versión realizamos un top down
@@ -16,9 +17,6 @@ int random(int minInclusive, int maxInclusive) {
  * 6 es el número cantidad posible de resultados diferentes
  * 1 es el primer valor y más bajo posible
  */
-int rollDiceX() {
-    return (int) (Math.random() * 6) + 1;
-}
 
 int rollDice() {
     return random(1, 6);

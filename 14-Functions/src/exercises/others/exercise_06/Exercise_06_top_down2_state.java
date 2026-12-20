@@ -19,7 +19,7 @@ String askSecretWord() {
 }
 
 
-String createInitialMaskedWord(String word) {
+String createMaskedWord(String word) {
     String maskedWord = "";
     for (int i = 0; i < word.length(); i++) {
         maskedWord += "_";
@@ -120,7 +120,7 @@ void main() {
 
 
 void initGame() {
-    // Iniciar numero de vidas
+    // Iniciar número de vidas
     initializeLives();
 
     // Pedir palabra secreta al administrador
@@ -145,7 +145,7 @@ void initializeSecretWord() {
 
 
 void initializePlayWord() {
-    maskedWord = createInitialMaskedWord(secretWord);
+    maskedWord = createMaskedWord(secretWord);
 }
 
 

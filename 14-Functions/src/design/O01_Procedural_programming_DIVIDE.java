@@ -45,52 +45,72 @@
  * Bajo Acoplamiento
  * ----------------------------------------------------------------------------------------------
  * El acoplamiento tiene que ver con independencia de las demás partes del programa.
- * El acoplamiento baja cuanto menos conocimiento de otras partes del programa tiene un subprograma.
+ * El acoplamiento baja cuanto menos conocimiento de otras partes del programa
+ * tiene un subprograma.
  * En cuanto a ese conocimiento o información conocida, pueden ser
- * - datos almacenados en variables que lee o escribe
- * - o la existencia de otros subprogramas a los que llama para delegar parte del trabajo.
+ * - datos almacenados en variables, que lee o escribe
+ * - o la existencia de otros subprogramas
+ * a los que llama para delegar parte del trabajo.
  *
  * Por ejemplo,
- * - Un subprograma A esta acoplado con otro subprograma B, si en A se hace alguna llamada a B.
- * - Un subprograma está acoplado con todas las variables (y constantes) "globales" que utiliza.
+ * - Un subprograma A esta acoplado con otro subprograma B,
+ * si en A se hace alguna llamada a B.
+ * - Un subprograma está acoplado con todas las variables (y constantes) "globales"
+ * que utiliza.
  *
  * El bajo acoplamiento se refiere a que para realizar sus tareas,
- * un subprograma debería conocer la mínima información imprescindible de otras partes del programa
- * y, por eso, debe ser diseñado de manera que esta información sea minima, lo que lo hará
- * más independiente de los cambios que se puedan realizar en otras partes del programa.
+ * un subprograma debería conocer la mínima información imprescindible
+ * de otras partes del programa
+ * y, por eso, debe ser diseñado de manera que esta información sea minima,
+ * lo que lo hará más independiente de los cambios
+ * que se puedan realizar en otras partes del programa.
  *
  *
  * Alta Cohesion
  * -----------------------------------------------------------------------------------------------
  * La cohesión se refiere a una propiedad interna del subprograma.
- * Un subprograma es cohesivo en la media en que las tareas que realiza estén muy relacionadas entre sí.
+ * Un subprograma es cohesivo en la medida en que las tareas que realiza
+ * estén muy relacionadas entre sí.
  *
- * Nota: Cuantas menos tareas realice un subprograma más aumenta la cohesion entre estas.
+ * Nota:
+ * Cuantas menos tareas realice un subprograma más aumenta la cohesion entre estas.
  *
  * Por ejemplo,
- * Si un subprograma obtiene datos del usuario, realiza un cálculo con estos datos, y muestra un resultado final.
+ * Si un subprograma obtiene datos del usuario,
+ * realiza un cálculo con estos datos,
+ * y muestra un resultado final.
  * Está realizando 3 tareas no demasiado cohesivas entre sí.
  * Obtener datos, tiene que ver con la entrada.
  * Calcular tiene que ver con procesar información en la CPU.
  * Mostrar el resultado tiene que ver con la salida.
  *
- * Si un subprograma pregunta al usuario por la consola su peso y altura, calcula su IMC,
+ * Si un subprograma pregunta al usuario por la consola su peso y altura,
+ * calcula su IMC,
  * y luego muestra el valor resultado por consola.
  *
  * Es mejor separarlo en 3 subprogramas y cada uno realiza una de las tareas,
- * resultando cada subsubprograma mucho más cohesivo, lo que mejora la reusabilidad de las partes.
+ * resultando cada subsubprograma mucho más cohesivo,
+ * lo que mejora la reusabilidad de las partes.
  *
  * Por ejemplo,
- * El subprograma que realiza el cálculo del IMC se podría reutilizar en un programa que utilice ventanas gráficas.
+ * El subprograma que realiza el cálculo del IMC
+ * se podría reutilizar en un programa que utilice ventanas gráficas.
  *
  *
  * Ventajas
  * -------------------------------------------------------------------------------------------
- * - Permite al programador reusar el mismo código en cualquier lugar donde sea necesario,
+ * - Permite al programador
+ * reusar el mismo código en cualquier lugar donde sea necesario,
  * ¡¡¡ sin necesidad de rescribirlo o copiarlo y pegarlo !!!
- * - Permite seguir el flujo de ejecución más fácilmente simplificando el proceso de depuración.<-- cuestionable
- * - Permite depurar y probar subprogramas de manera independiente y separada del resto.
- * - Permite repartir el esfuerzo de programación entre varios programadores una vez divido en subprogramas.
+ *
+ * - Permite seguir el flujo de ejecución más fácilmente
+ * simplificando el proceso de depuración.<-- cuestionable
+ *
+ * - Permite depurar y probar subprogramas de manera independiente
+ * y separada del resto.
+ *
+ * - Permite repartir el esfuerzo de programación
+ * entre varios programadores una vez divido en subprogramas.
  */
 
 void prevencion(int edad) {

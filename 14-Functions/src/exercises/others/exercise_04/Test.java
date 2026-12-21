@@ -1,5 +1,8 @@
 package exercises.others.exercise_04;
 
+/**
+ * Módulo de funciones de test
+ */
 public class Test {
 
     private Test() {

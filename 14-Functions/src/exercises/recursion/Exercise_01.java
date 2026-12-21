@@ -1,14 +1,18 @@
 /**
- * Escribe un método con nombre sumRecursive
+ * Escribe una función con nombre sumRecursive
  * que acepte un número entero mediante un parámetro de entrada
  * y devuelva la suma de los números desde el 1 hasta ese número incluido.
  *
- * Escribe un programa que pida al usuario un numero positivo y haciendo uso del método anterior
- * obtenga la suma desde 1 hasta el numero introducido por el usuario y lo muestre por consola.
+ * Escribe un programa que pida al usuario un numero positivo
+ * y haciendo uso de la función anterior (sumRecursive)
+ * obtenga la suma desde 1 hasta el número introducido por el usuario
+ * y lo muestre por consola.
  */
 
 long sumRecursive(int toNumber) {
+    // Caso base cuando tuNumber es 1 el resultado es directo => 1
     if (toNumber == 1) return 1;
+    // Caso recursivo
     return toNumber + sumRecursive(toNumber - 1);
 }
 

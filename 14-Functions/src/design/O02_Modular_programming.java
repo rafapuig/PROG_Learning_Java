@@ -1,10 +1,13 @@
 /**
  * Programación modular
  * -------------------------------------------------------------------------------------------------------
- * Consiste en AGRUPAR subprogramas que tengan funcionalidad en común en un mismo módulo.
+ * Consiste en AGRUPAR subprogramas
+ * que tengan funcionalidad en común en un mismo módulo.
+ *
  * Creando módulos separados y de manera que
  * cada módulo contenga su propia información (conjunto de datos, estado)
- * y que esta se pueda compartir exclusivamente entre los subprogramas que forman parte del mismo módulo.
+ * y que esta se pueda compartir exclusivamente entre los subprogramas
+ * que forman parte del mismo módulo.
  */
 
 

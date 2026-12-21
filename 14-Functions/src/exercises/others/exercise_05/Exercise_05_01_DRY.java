@@ -3,28 +3,37 @@
  * El jugador que consigue la tirada más alta suma un punto.
  * Después de 10 tiradas, el jugador con más puntos es el ganador.
  *
- * 1) Escribe una función con nombre random que acepte dos números,
- * que serán el valor más alto y el más bajo
- * que puede generarse de manera aleatoria
- * (los límites inclusivos del intervalo)
- *
- * 2) Escribe una función con nombre rollDice
- * que devuelve un número aleatorio entre 1 y 6.
+ * En esta version vamos a solucionar los problemas
+ * de violación del principio de diseño DRY
  */
 
 int random(int minInclusive, int maxInclusive) {
-    return (int) (Math.random() * (maxInclusive - minInclusive + 1)) + minInclusive;
+
+    // En un rango inclusivo la cantidad de casos posibles es max - min + 1
+    int rangeSize = (maxInclusive - minInclusive) + 1;
+
+    // Multiplicar por el rango como factor de escala
+    // y sumar el mínimo para desplazar
+    return (int) (Math.random() * rangeSize) + minInclusive;
 }
 
+
 /**
- * 6 es el número cantidad posible de resultados diferentes
- * 1 es el primer valor y más bajo posible
+ * Simular el lanzamiento de un dado
+ * delegando en la función random con argumentos min 1 y max 6
+ * para que devuelva un valor aleatorio entre 1 y 6
  */
 int rollDice() {
     return random(1, 6);
 }
 
+//------------ funciones para DRY --------------------------------------
 
+/**
+ * Lanzamiento del dado de un jugador
+ * @param player nombre del jugador
+ * @return el número obtenido en el lanzamiento del dado
+ */
 int rollPlayerDice(String player) {
     IO.println("Turno de " + player);
     IO.readln("Pulsa INTRO para lanzar el dado");
@@ -33,11 +42,16 @@ int rollPlayerDice(String player) {
     return dice;
 }
 
-
+/**
+ * Imprimir los puntos del jugador
+ * @param player nombre del jugador
+ * @param points puntos del jugador
+ */
 void printPlayerPoints(String player, int points) {
     IO.println(player + " tiene " + points + " puntos");
 }
 
+//------------------- PROGRAMA PRINCIPAL ---------------------------
 
 void main() {
 
@@ -45,21 +59,29 @@ void main() {
     String player1 = IO.readln("Player 1: ");
     String player2 = IO.readln("Player 2: ");
 
+    // Inicializar los marcadores de puntuación de cada jugador
     int player1Points = 0;
     int player2Points = 0;
 
     final int NUM_RONDAS = 10;
 
+    // Repetir para cada ronda de la partida de NUM_RONDAS
     for (int round = 1; round <= NUM_RONDAS; round++) {
 
+        // Imprimir la ronda actual
         IO.println("Ronda " + round);
 
         // Lanzar los dados cada jugador en la ronda actual
-        var player1Dice = rollPlayerDice(player1);
-        var player2Dice = rollPlayerDice(player2);
+        var player1Dice = rollPlayerDice(player1); // No DRY
+        var player2Dice = rollPlayerDice(player2); // No DRY
 
-        // Determinar que jugador ha ganado la ronda (ha obtenido la tirada más alta)
+        // Determinar que jugador ha ganado la ronda
+        // (ha obtenido la tirada más alta)
         // imprimir el ganador de la ronda y actualizar el marcador de puntos
+        /**
+         * Se acoplan dos tareas, imprimir y actualizar el marcador
+         * dentro de esta estructura if-else-if
+         */
         if (player1Dice > player2Dice) {
             IO.println("Gana la ronda " + player1);
             player1Points++;
@@ -72,8 +94,8 @@ void main() {
 
         // Imprimir los marcadores de puntos de los jugadores
         IO.println();
-        printPlayerPoints(player1, player1Points);
-        printPlayerPoints(player2, player2Points);
+        printPlayerPoints(player1, player1Points); // no DRY
+        printPlayerPoints(player2, player2Points); // no DRY
         IO.println();
     }
 

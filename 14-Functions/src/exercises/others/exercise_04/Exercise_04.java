@@ -16,8 +16,8 @@ import static exercises.others.exercise_04.Test.*;
  * 4) Escribe un programa que pida al usuario que introduzca una fecha
  * (día, mes y año) y calcule los días que han pasado desde que empezó ese año
  * hasta el día de la fecha introducida.
- * Debe validar la fecha introducida, y mostrar un mensaje de error
- * cuando la fecha no sea válida.
+ * Debe validar la fecha introducida,
+ * y mostrar un mensaje de error cuando la fecha no sea válida.
  * Se debe volver a pedir al usuario la fecha hasta que la fecha
  * introducida sea válida.
  */
@@ -142,12 +142,12 @@ void testCheckDate() {
             checkDate(29, 2, 2000),
             "Fallo en checkDate(29, 2, 2000)"
     );
-    assertTrue(
-            !checkDate(29, 2, 2026),
+    assertFalse(
+            checkDate(29, 2, 2026),
             "Fallo en checkDate(29, 2, 2026)"
     );
-    assertTrue(
-            !checkDate(29, 13, 2026),
+    assertFalse(
+            checkDate(29, 13, 2026),
             "Fallo en checkDate(29, 13, 2026)"
     );
 }
@@ -165,7 +165,7 @@ String formatDate(int day, int month, int year) {
 }
 
 
-private int getDayOfYear(int day, int month, int year) {
+int getDayOfYear(int day, int month, int year) {
     int days = 0;
     for (int i = 1; i < month; i++) {
         days += numDays(i, year);

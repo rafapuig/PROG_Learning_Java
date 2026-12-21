@@ -7,6 +7,17 @@
  *
  * con métodos que no solo utilizan datos recibidos mediante parámetros de entrada
  * también usan los de las variables "globales"
+ * y pueden modificar datos del estado del juego (escrituras)
+ *
+ * 1) Vamos a eliminar los parámetros de las funciones
+ * que pueden obtener los valores directamente de las variables globales.
+ *
+ * Esto las convierte en funciones acopladas --> a las variables globales que usen
+ * (Estaremos aumentando el acoplamiento)
+ *
+ * 2) Vamos a crear nuevas funciones que modifican variables globales
+ * para reducir la duplicación de código (principio DRY)
+ *
  */
 
 int random(int minInclusive, int maxInclusive) {
@@ -37,18 +48,26 @@ void printPlayerPoints(String player, int points) {
 }
 
 
+// --------- ESTADO del programa (variables globales) --------------
+
 /**
  * Variables "globales"
  * Mantienen el estado general / global del programa
  */
+
+// Nombres de los jugadores
 String player1;
 String player2;
 
+// Puntos de los jugadores
 int player1Points = 0;
 int player2Points = 0;
 
+// Dados de los jugadores
 int player1Dice;
 int player2Dice;
+
+//------------------- PROGRAMA PRINCIPAL ---------------------------
 
 void main() {
 
@@ -76,11 +95,17 @@ void main() {
     printFinalWinner();
 }
 
+//---------------------- METODOS ACOPLADOS ------------------
 
-/* Los métodos acoplados con las variables "globales" van después de la función main */
+/**
+ * Los métodos acoplados con las variables "globales"
+ * van después de la función main
+ */
 
 /**
  * Ahora ya puedo extraer un método que actualice los nombres de los players
+ *
+ * Inicializa los nombres de los jugadores
  */
 void initPlayers() {
     player1 = IO.readln("Player 1: ");
@@ -89,6 +114,9 @@ void initPlayers() {
 
 /**
  * Ahora ya puedo extraer un método que actualice los dados de los jugadores
+ *
+ * Jugar una ronda
+ * @param round número de ronda jugada
  */
 void playRound(int round) {
     IO.println("Ronda " + round);
@@ -98,6 +126,8 @@ void playRound(int round) {
 
 /**
  * Ahora ya puedo extraer un método que actualice los player points fuera de main
+ *
+ * Actualizar marcadores de puntuación de los jugadores
  */
 void updateScores() {
     if (player1Dice > player2Dice) {
@@ -112,6 +142,12 @@ void updateScores() {
 pero leen el valor de las variables globales,
 es decir, consultan el estado del programa */
 
+/**
+ * Imprimir el ganador de una ronda
+ *
+ * (ya no necesita parámetros!
+ * Obtiene la información accediendo a las variables globales)
+ */
 void printRoundWinner() {
     if (player1Dice > player2Dice) {
         IO.println("Gana la ronda " + player1);
@@ -123,7 +159,13 @@ void printRoundWinner() {
 }
 
 
-void printPlayersScore() {
+/**
+ * Imprimir los marcadores
+ *
+ * (ya no necesita parámetros!
+ * Obtiene la información accediendo a las variables globales)
+ */
+ void printPlayersScore() {
     IO.println();
     printPlayerPoints(player1, player1Points);
     printPlayerPoints(player2, player2Points);
@@ -131,7 +173,13 @@ void printPlayersScore() {
 }
 
 
-void printFinalWinner() {
+/**
+ * Imprimir el ganador final del juego
+ *
+ * (ya no necesita parámetros!
+ * Obtiene la información accediendo a las variables globales)
+ */
+ void printFinalWinner() {
     if (player1Points > player2Points) {
         IO.println("Ganador: " + player1);
     } else if (player1Points < player2Points)  {

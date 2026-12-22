@@ -1,11 +1,13 @@
 /**
+ * RECURSIVIDAD
+ *
  * Nada impide a una función llamarse a sí misma
- * <p>
+ *
  * Es decir, que en las instrucciones del cuerpo de la función A
  * haya llamadas a la misma función A.
- * <p>
+ *
  * Si esto ocurre, se denomina Recursividad.
- * <p>
+ *
  * Con la recursividad hay que tener cuidado
  * de no generar un ciclo de llamadas a sí mismo infinito,
  * recursividad infinita,
@@ -32,8 +34,8 @@ void testRecursiveWithOverflow() {
  * que se apila.
  * <p>
  * - y la otra rama no llamará a la función
- * (por lo que dará la oportunidad de terminar
- * y retornar y desapilar dicha llamada)
+ * (por lo que dará la oportunidad de terminar,
+ *  y, por tanto, retornar y desapilar dicha llamada)
  */
 
 void recursiveFinite(int n) {
@@ -48,10 +50,18 @@ void recursiveFinite(int n) {
     } else { // Rama que corta la recursividad
         IO.println("Fin de la recursión!");
     }
+
     IO.println("Retornando desde la llamada a recursiveFinite(" + n + ") al llamador...");
 }
 
 
+/**
+ * Suma de todos números que van desde el 1 hasta n
+ * de manera recursiva
+ * sum(n) = n + sum(n - 1)
+ * @param n número hasta el que se suma
+ * @return la suma del los n primeros números
+ */
 int sum1ToN(int n) {
     if (n == 1) {
         return 1;
@@ -60,10 +70,13 @@ int sum1ToN(int n) {
     }
 }
 
-
-int sum1ToN_v2(int n) {
+/**
+ * Version abreviada de la función sum1toN
+ * (sin paréntesis)
+ */
+int sum1ToN_Abridged(int n) {
     if (n == 1) return 1;
-    return n + sum1ToN_v2(n - 1);
+    return n + sum1ToN_Abridged(n - 1);
 }
 
 
@@ -76,6 +89,6 @@ void testSum1ToN(int n) {
 
 void main() {
     //testRecursiveWithOverflow();
-    //recursiveFinite(5);
-    testSum1ToN(10);
+    recursiveFinite(5);
+    //testSum1ToN(10);
 }

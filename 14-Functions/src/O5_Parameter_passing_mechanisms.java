@@ -7,10 +7,10 @@
  *
  * Esa información o datos se conoce como parámetros o argumentos.
  *
- * Antes de explorar los distintos mecanismos vamos a aclarar los terminos utilizados:
+ * Antes de explorar los distintos mecanismos vamos a aclarar los términos utilizados:
  *
  * - Parametros formales:
- *      Variables utilizadas en la lista de parametros de una función como marcadores de posición.
+ *      Variables utilizadas en la lista de parámetros de una función como marcadores de posición.
  *      También llamados simplemente parámetros.
  *
  * - Parametros reales (actual parameters):

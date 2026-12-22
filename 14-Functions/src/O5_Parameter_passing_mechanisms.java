@@ -2,31 +2,40 @@
  * Mecanismos para el paso de parámetros
  * -----------------------------------------------------------------------------------------
  *
- * Existen diferentes técnicas para realizar el paso de información (datos) a una función
+ * Existen diferentes técnicas
+ * para realizar el paso de información (datos) a una función
  * desde el llamador durante la llamada a la función.
  *
  * Esa información o datos se conoce como parámetros o argumentos.
  *
- * Antes de explorar los distintos mecanismos vamos a aclarar los términos utilizados:
+ * Antes de explorar los distintos mecanismos
+ * vamos a aclarar los términos utilizados:
  *
- * - Parametros formales:
- *      Variables utilizadas en la lista de parámetros de una función como marcadores de posición.
+ * - Parametros formales (formal parameters):
+ *      Variables utilizadas en la lista de parámetros de una función
+ *    como marcadores de posición.
  *      También llamados simplemente parámetros.
  *
  * - Parametros reales (actual parameters):
  *      Expresiones o valores pasados durante la llamada a la función.
  *      También llamados simplemente argumentos.
  *
- * Cada lenguaje implementa algunos (no siempre todos los mecanismos de paso de parametros)
+ * Cada lenguaje implementa algunos
+ * (no siempre todos los mecanismos de paso de parámetros)
  *
  * Cada mecanismo tiene sus ventajas e inconvenientes, como veremos.
  *
  * Si se usa como argumento un almacén (variable)
- * y se hace una copia del valor de tal argumento en la variable que da soporte al parámetro
- * se tiene la ventaja de que los cambios en el valor del parámetro no afectan a la variable usada como argumento.
+ * y se hace una copia del valor de tal argumento
+ * en la variable que da soporte al parámetro
+ * se tiene la ventaja de que los cambios en el valor del parámetro
+ * no afectan a la variable usada como argumento.
  *
- * No obstante, cuando esto implica copiar un dato de un tamaño considerable (mucha cantidad de memoria)
- * hacer la copia no será lo más conveniente. Habrá que hacer uso de algún otro mecanismo que no implice la copia
+ * No obstante,
+ * cuando esto implica copiar un dato de un tamaño considerable
+ * (mucha cantidad de memoria)
+ * hacer la copia no será lo más conveniente.
+ * Habrá que hacer uso de algún otro mecanismo que no implique la copia
  * de un dato de gran tamaño en memoria.
  *
  *

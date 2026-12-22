@@ -3,8 +3,8 @@
  * <p>
  * El paso de argumentos (parámetros) por referencia NO exite en Java !!!!!!
  * <p>
- * Lo más parecido que podemos hacer es usar arrays de un único elemento en lugar de una variable del tipo
- * del elemento.
+ * Lo más parecido que podemos hacer es usar arrays de un único elemento
+ * en lugar de una variable del tipo del elemento.
  */
 
 void swap(int[] a, int[] b) {
@@ -15,9 +15,12 @@ void swap(int[] a, int[] b) {
 
 /**
  * Erróneo porque las referencias a los arrays se pasan por valor
- * `a` contiene una copia del valor del argumento (una copia de la referencia al array usado como argumento 1)
- * `b` contiene una copia del valor del argumento (una copia de la referencia al array usado como argumento 2)
- * En esta implementación solo estoy intercambiado los valores de las COPIAS de las referencias en a y b
+ * `a` contiene una copia del valor del argumento
+ * (una copia de la referencia al array usado como argumento 1)
+ * `b` contiene una copia del valor del argumento
+ * (una copia de la referencia al array usado como argumento 2)
+ * En esta implementación
+ * solo estoy intercambiado los valores de las COPIAS de las referencias en a y b
  */
 void swapWrong(int[] a, int[] b) {
     int[] temp = a;

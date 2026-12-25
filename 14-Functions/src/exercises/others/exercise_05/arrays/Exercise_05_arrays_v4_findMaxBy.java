@@ -4,12 +4,13 @@
  * Después de 10 tiradas, el jugador con más puntos es el ganador.
  */
 
-/** En esta versión
+/**
+ * En esta versión
  * utilizamos una búsqueda de la posición del valor máximo no repetido
  * en un array de valores.
- *
+ * <p>
  * Lo usamos para reimplementar la función findWinnerBy.
- *
+ * <p>
  * ya que de lo que se trata es de encontrar la posición del máximo
  * (tirada de dado, puntos) sin que haya empates,
  * es decir, que sea el máximo y sea único (no se repita)
@@ -35,70 +36,95 @@ int rollDice() {
 }
 
 
-
-
-
 //------ funciones de utilidad general -----------------------------
 
 /**
- * Buscar en un array de valores la posicion del valor máximo
+ * Buscar en un array de valores la posición del valor máximo
  * que no esté repetido (si está repetido no se considera un máximo)
+ *
  * @param values array de valores donde buscar el valor máximo no repetido
- * @return el índice del elemento que guarda el máximo no repetido o -1 si está repetido
+ * @return el índice del elemento que guarda el máximo no repetido o -1
+ * si está repetido o el array está vacío
  */
 int indexOfMaxWithoutRepetition(final int[] values) {
 
-    int max = Integer.MIN_VALUE;
-    int posicion = -1;
+    // Si el array está vacío no hay máximo
+    if (values.length == 0) return -1;
 
-    for (int i = 0; i < values.length; i++) {
+    // Inicializamos la posición del máximo como la primera posición
+    int position = 0;
 
-        // Si el elemento i-esimo no es mayor que el máximo
+    // Consideramos el primer elemento como máximo
+    int max = values[position];
+
+
+
+    // Indicamos si el máximo se repite o no
+    boolean repeated = false;
+
+    for (int i = 1; i < values.length; i++) {
+
+        // Si el elemento i-esimo es menor que el máximo
         // continuamos con el elemento siguiente
-        if (values[i] <= max) continue;
+        if (values[i] < max) continue;
 
-        // Pero si es mayor que el maximo vamos a ver si se repite
-        // desde la posición siguiente al i-esimo hasta el final del array
-        int contador = 0; // Vamos a contar cuantas veces aparece ese valor máximo
-        for (int j = i + 1; j < values.length; j++) {
-            if (values[j] == values[i]) contador++;
+        if (values[i] == max) {
+            repeated = true;
+            continue;
         }
 
-        // Si solamente aparece una vez
-        if (contador == 1) {
-            max = values[i]; // Lo consideramos como nuevo máximo único
-            posicion = i; // y asignamos la posicion donde lo hemos encontrado
-        }
+        // el elemento i-esimo es mayor que máximo actual
+        repeated = false;
 
+        // Lo consideramos como nuevo máximo único
+        max = values[i];
+
+        // y asignamos la posición donde lo hemos encontrado
+        position = i;
     }
-    return posicion;
+
+    return !repeated ? position : -1;
 }
 
 
 /**
- * Buscar en un array de valores la posicion del valor máximo
+ * Buscar en un array de valores la posición del valor máximo
  * puede estar repetido, en ese caso se considera la primera vez
  * que aparece
+ *
  * @param values array de valores donde buscar el valor máximo
  * @return el índice del elemento que guarda el máximo o -1 si está vacío
  */
 int indexOfMaxWithRepetition(final int[] values) {
-    int position = -1;
-    int max = Integer.MIN_VALUE;
+    if (values.length == 0) return -1;
 
-    for (int i = 0; i < values.length; i++) {
+    // La posición del máximo inicial será la primera posición del array
+    int position = 0;
+
+    // El máximo inicial será el primer elemento del array
+    int max = values[position];
+
+    // Recorremos el array desde la segunda posición
+    // para encontrar el máximo
+    for (int i = 1; i < values.length; i++) {
+        // Si encontramos un valor mayor que el máximo actual
         if (values[i] > max) {
+            // Actualizamos el máximo
             max = values[i];
+
+            // Actualizamos la posición del máximo
             position = i;
         }
     }
+    // Devolvemos la posición del máximo
     return position;
 }
 
 /**
- * Buscar en un array de valores la posicion del valor máximo
+ * Buscar en un array de valores la posición del valor máximo
  * puede estar o no repetido según se indique
- * @param values array de valores donde buscar el valor máximo
+ *
+ * @param values            array de valores donde buscar el valor máximo
  * @param withoutRepetition indicar si consideramos que no debe estar repetido
  * @return el índice del elemento que guarda el máximo o -1
  */
@@ -114,6 +140,7 @@ int indexOfMax(final int[] values, boolean withoutRepetition) {
 /**
  * Determina que jugador ha sido el vencedor
  * a partir de sus puntuaciones
+ *
  * @param scores array de puntuaciones de cada jugador
  * @return el índice de posición del jugador considerado como ganador o -1 si empate
  */
@@ -168,7 +195,7 @@ void main() {
         }
 
         // y actualizar los marcadores
-        if(roundWinner != -1) {
+        if (roundWinner != -1) {
             playersPoints[roundWinner]++;
         }
 

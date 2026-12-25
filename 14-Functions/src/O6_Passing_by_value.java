@@ -1,6 +1,6 @@
 /**
  * Paso por valor
- * -------------------------------------------------------------------------------------------------
+ * ----------------------------------------------------------------------------------
  * En la llamada a la función greet
  * el llamador tiene que evaluar la expresión usada como argumento y obtener un valor.
  * <p>
@@ -73,13 +73,17 @@ void testGreet() {
  * una copia del valor del argumento de llamada
  */
 void triple(int number) {
-    number = number * 3; // Aunque modificamos el valor del parámetro... (no afectará al argumento)
+    // Aunque modificamos el valor del parámetro...
+    // (no afectará al argumento)
+    number = number * 3;
     IO.println("Number = " + number);
 }
 
 void callTriple() {
     int value = 5;
-    triple(value); // El paso es por valor, el valor de la variable value se copia en el parámetro number
+    // El paso es por valor,
+    // el valor de la variable value se copia en el parámetro number
+    triple(value);
     IO.println("Value = " + value);
 
     value = 10;
@@ -99,6 +103,9 @@ void callTriple2() {
     IO.println("Value = " + value); // 60
 }
 
+
+//--------------------- Intercambio de valores ----------------------
+
 void swap(int a, int b) {
     int temp = a;
     a = b;
@@ -109,12 +116,13 @@ void callSwap() {
     int x = 2;
     int y = 3;
     swap(x, y);
-    IO.println("x = " + x);
-    IO.println("y = " + y);
+    IO.println("x = " + x); // 2
+    IO.println("y = " + y); // 3
 }
 
 /**
- * No funciona tampoco, intercambia las referencias, no los valores
+ * No funciona tampoco,
+ * se intercambian las referencias, no los valores
  */
 void swap2(Integer a, Integer b) {
     Integer temp = a;
@@ -126,10 +134,16 @@ void callSwap2() {
     Integer x = 5;
     Integer y = 10;
     swap2(x, y);
-    IO.println("x = " + x);
-    IO.println("y = " + y);
+    IO.println("x = " + x); // 5
+    IO.println("y = " + y); // 10
 }
 
+/**
+ * Tampoco funciona si utilizamos una lista de argumentos variable
+ * En este caso el intercambio se realiza en los elementos
+ * del array local creado junto con la llamada a swap3
+ * @param args lista de argumentos variable
+ */
 void swap3(int... args) {
     int temp = args[0];
     args[0] = args[1];
@@ -140,8 +154,8 @@ void callSwap3() {
     var x = 5;
     var y = 10;
     swap3(x, y);
-    IO.println("x = " + x);
-    IO.println("y = " + y);
+    IO.println("x = " + x); // 5
+    IO.println("y = " + y); // 10
 }
 
 void callSwap4() {
@@ -151,10 +165,20 @@ void callSwap4() {
     IO.println("y = " + values[1]);
 }
 
-class Box<T> {
+
+/**
+ * Mediante un objeto envolvente (wrapper) Wrapper
+ * mutable si se pueden intercambiar
+ * @param <T>
+ */
+
+class Wrapper<T> {
+
+    // Valor almacenado por la caja
     T value;
 
-    Box(T value) {
+    // Constructor de cajas
+    Wrapper(T value) {
         this.value = value;
     }
 
@@ -164,16 +188,42 @@ class Box<T> {
     }
 }
 
-<T> void swap(Box<T> a, Box<T> b) {
+/**
+ * No funciona porque volvemos a intercambiar referencias
+ */
+<T> void swapWrong(Wrapper<T> a, Wrapper<T> b) {
+    Wrapper<T> temp = a;
+    a = b;
+    b = temp;
+}
+
+/**
+ * Esta version sí que funciona porque intercambia
+ * los valores almacenados en las referencias
+ * Pero es un paso por valor DE referencias
+ */
+<T> void swap(Wrapper<T> a, Wrapper<T> b) {
     T temp = a.value;
     a.value = b.value;
     b.value = temp;
 }
 
 void callSwap5() {
-    var x = new Box(10);
-    var y = new Box(20);
+    var x = new Wrapper<>(10);
+    var y = new Wrapper<>(20);
+
+    swapWrong(x, y);
+
+    IO.println("x = " + x);
+    IO.println("y = " + y);
+}
+
+void callSwap6() {
+    var x = new Wrapper<>(10);
+    var y = new Wrapper<>(20);
+
     swap(x, y);
+
     IO.println("x = " + x);
     IO.println("y = " + y);
 }
@@ -183,9 +233,10 @@ void main() {
     //testGreet();
     //callTriple();
     //callTriple2();
-    callSwap();
-    callSwap2();
-    callSwap3();
-    callSwap4();
-    callSwap5();
+    //callSwap();
+    //callSwap2();
+    //callSwap3();
+    //callSwap4();
+    //callSwap5();
+    callSwap6();
 }

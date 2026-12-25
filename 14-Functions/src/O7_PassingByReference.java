@@ -8,9 +8,9 @@
  */
 
 void swap(int[] a, int[] b) {
-    int temp = a[0];
-    a[0] = b[0];
-    b[0] = temp;
+    int temp = a[0]; // *a
+    a[0] = b[0]; // &a = *a
+    b[0] = temp; // &b = temp
 }
 
 /**
@@ -28,6 +28,7 @@ void swapWrong(int[] a, int[] b) {
     b = temp;
 }
 
+
 void callSwap() {
     int[] x = new int[]{3};
     int[] y = new int[]{5};
@@ -39,7 +40,13 @@ void callSwap() {
     IO.println(x[0] + " " + y[0]);
 }
 
-void callSwapCleaner() {
+/**
+ * Version mas clara o limpia
+ * porque utiliza la sintaxis abreviada para inicializar arrays
+ * con valores explícitos
+ */
+void callSwapClearer() {
+
     int[] x = {3};
     int[] y = {5};
 
@@ -49,6 +56,7 @@ void callSwapCleaner() {
 
     IO.println(x[0] + " " + y[0]);
 }
+
 
 void callWrongSwap() {
     int[] x = {4};

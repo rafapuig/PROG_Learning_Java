@@ -202,7 +202,7 @@ void printRoundWinner() {
     if (player1Points > player2Points) {
         printFinalWinnerMessage(player1);
     } else if (player1Points < player2Points)  {
-        printRoundWinnerMessage(player2);
+        printFinalWinnerMessage(player2);
     } else {
         IO.println("Empate a puntos");
     }

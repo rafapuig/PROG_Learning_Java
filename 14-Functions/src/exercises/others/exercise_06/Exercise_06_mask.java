@@ -6,6 +6,10 @@
  * En esta versión
  * mantenemos una máscara que indica si el carácter ha sido desvelado (clear)
  * o todavía no (masked)
+ *
+ * Mantiene una **máscara separada** de la palabra.
+ * La máscara indica qué posiciones están ocultas y cuáles descubiertas;
+ * al imprimir, combina esa información con la palabra original.
  */
 
 void main() {
@@ -23,33 +27,37 @@ void main() {
     // Inicializar letras usadas
     String usedLetters = "";
 
-    // Inicializar si la palabra secreta ha sido adivinada
+    // Inicializar si la frase secreta ha sido adivinada
     boolean isSecretWordGuessed = false;
 
-    // Pedir palabra secreta al administrador
-    final String word = IO.readln("Dime la palabra secreta a adivinar: ");
+    // Pedir frase secreta al administrador
+    final String secretText = IO.readln("Dime la frase secreta a adivinar: ");
 
     // Inicializar la máscara
     String mask = "";
-    for (int i = 0; i < word.length(); i++) {
-        mask += MASKED_CHAR;
+    for (int i = 0; i < secretText.length(); i++) {
+        mask += secretText.charAt(i) == ' ' ? CLEAR_CHAR : MASKED_CHAR;
     }
 
-    // Imprimir la palabra enmascarada
-    for (int i = 0; i < word.length(); i++) {
+    // Imprimir la frase enmascarada (con espacios intermedios)
+    for (int i = 0; i < secretText.length(); i++) {
         if (i != 0) IO.print(" ");
+        // Si el carácter i-esimo de la máscara
+        // es el carácter de ocultación #
+        // imprime el carácter de sustitución _
         if (mask.charAt(i) == MASKED_CHAR) IO.print(SUBSTITUTION_CHAR);
-        else IO.print(word.charAt(i));
-        //IO.print(maskedWord.charAt(i));
+        // si no, imprime el carácter i-esimo de la palabra en claro
+        else IO.print(secretText.charAt(i));
     }
     IO.println();
 
+    // Bucle principal del juego
     do {
         // Pedir una letra al jugador
         String input = IO.readln("Dime una letra: ");
         char letter = input.charAt(0);
 
-        // Comprobar si la letra ya ha sido usada
+        // Comprobar si la letra ya ha sido usada o no
         boolean hasBeenUsedLetter = false;
         for (int i = 0; i < usedLetters.length(); i++) {
             if (letter == usedLetters.charAt(i)) {
@@ -61,7 +69,6 @@ void main() {
         // Si la letra ya ha sido usada
         if (hasBeenUsedLetter) {
             // Imprimir que ya ha sido usada anteriormente
-            // y que el jugador pierde una vida
             IO.println("La letra '" + letter + "' ya ha sido usada!");
 
             // Restar una vida al jugador
@@ -71,17 +78,18 @@ void main() {
             IO.println("Pierdes una vida!");
 
             // Sí se han acabado las vidas del jugador terminar el juego
-            if (lives == 0) continue;
+            if (lives == 0) break;
 
-        } else {
+        } else { // Si la letra no ha sido usada aún
+
             // Añadir la letra a la lista de letras usadas
             usedLetters += letter;
 
-            // Buscar la letra en la palabra
+            // Buscar la letra en la palabra secreta
             // contar cuantas coincidencias
             int matchCount = 0;
-            for (int i = 0; i < word.length(); i++) {
-                if (word.charAt(i) == letter) matchCount++;
+            for (int i = 0; i < secretText.length(); i++) {
+                if (secretText.charAt(i) == letter) matchCount++;
             }
 
             // Si no se ha encontrado la letra en la palabra secreta ni una vez
@@ -122,11 +130,11 @@ void main() {
 
                 // Actualizar la máscara
                 String newMask = "";
-                for (int i = 0; i < word.length(); i++) {
+                for (int i = 0; i < secretText.length(); i++) {
                     // Descubrir la letra en la máscara
-                    // Sustituir el '*' por el ' '
+                    // Sustituir el '#' por el ' '
                     // si la letra se encuentra en esa posición en la palabra
-                    if (word.charAt(i) == letter) newMask += CLEAR_CHAR;
+                    if (secretText.charAt(i) == letter) newMask += CLEAR_CHAR;
                     else newMask += mask.charAt(i);
                 }
                 mask = newMask;
@@ -145,10 +153,10 @@ void main() {
         }
 
         // Imprimir la palabra enmascarada
-        for (int i = 0; i < word.length(); i++) {
+        for (int i = 0; i < secretText.length(); i++) {
             if (i != 0) IO.print(" ");
             if (mask.charAt(i) == MASKED_CHAR) IO.print(SUBSTITUTION_CHAR);
-            else IO.print(word.charAt(i));
+            else IO.print(secretText.charAt(i));
         }
         IO.println();
 

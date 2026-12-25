@@ -176,12 +176,12 @@ char askLetter() {
     do {
         String input = IO.readln("Dime una letra: ");
 
-        if(input.length() == 0) {
+        if(input.isEmpty()) {
             IO.println("Introduce una letra!");
             continue;
         }
 
-        if(input.length() >= 1) {
+        if(input.length() > 1) {
             IO.println("Introduce una sola letra!");
             continue;
         }

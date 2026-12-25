@@ -1,5 +1,6 @@
 package exercises.others.exercise_06.helpers;
 
+import java.lang.reflect.Array;
 import java.util.Arrays;
 
 public class ArrayHelpers {
@@ -45,7 +46,7 @@ public class ArrayHelpers {
     public static <T> int matchesCount(T[] items, T element) {
         int count = 0;
         for (int i = 0; i < items.length; i++) {
-            if (items[i] == element) count++;
+            if (items[i].equals(element)) count++;
         }
         return count;
     }
@@ -59,7 +60,7 @@ public class ArrayHelpers {
      */
     public static <T> boolean contains(T[] items, T element) {
         for (int i = 0; i < items.length; i++) {
-            if (items[i] == element) return true;
+            if (items[i].equals(element)) return true;
         }
         return false;
     }
@@ -74,27 +75,68 @@ public class ArrayHelpers {
     public static <T> T[] unmaskCharacter(T[] masked, T[] clear, T element) {
         T[] result = Arrays.copyOf(clear, clear.length);
         for (int i = 0; i < clear.length; i++) {
-            if (clear[i] == element) result[i] = element;
+            if (clear[i].equals(element)) result[i] = element;
             else result[i] = masked[i];
         }
         return result;
     }
 
+
     /**
      * apppend
-     * Crea una copia del array añadiéndole al final el carácter proporcionado
+     * <p>
+     * Crea una copia del array añadiéndole al final el elemento proporcionado
+     *
+     * @param items
+     * @param element
+     * @return
+     */
+    private static <T> T[] appendImpl1(T[] items, T element) {
+
+        // Tipo de los elementos del array original
+        var componentType = items.getClass().getComponentType();
+
+        // Tamaño del array copia (1 más que el array original)
+        var length = items.length + 1;
+
+        // Crear un array del mismo tipo que el original con el tamaño adecuado
+        @SuppressWarnings("unchecked")
+        T[] copy = (T[]) Array.newInstance(componentType, length);
+
+        for (int i = 0; i < items.length; i++) {
+            copy[i] = items[i];
+        }
+
+        copy[items.length] = element;
+        return copy;
+    }
+
+
+    /**
+     * apppend
+     * <p>
+     * Crea una copia del array añadiéndole al final el elemento proporcionado
+     *
+     * @param items
+     * @param element
+     * @return
+     */
+    private static <T> T[] appendImpl2(T[] items, T element) {
+        T[] copy = Arrays.copyOf(items, items.length + 1);
+        copy[items.length] = element;
+        return copy;
+    }
+
+    /**
+     * apppend
+     * <p>
+     * Crea una copia del array añadiéndole al final el elemento proporcionado
      *
      * @param items
      * @param element
      * @return
      */
     public static <T> T[] append(T[] items, T element) {
-        T[] copy = Arrays.copyOf(items, items.length + 1);
-        //System.arraycopy(chars, 0, copy, 0, chars.length);
-        for (int i = 0; i < items.length; i++) {
-            copy[i] = items[i];
-        }
-        copy[items.length] = element;
-        return copy;
+        return appendImpl2(items, element);
     }
 }

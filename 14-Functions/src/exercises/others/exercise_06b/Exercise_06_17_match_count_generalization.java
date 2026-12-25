@@ -1,0 +1,411 @@
+import org.jetbrains.annotations.NotNull;
+
+/**
+ * El ahorcado
+ * <p>
+ * Implementación usando la función charAt de los String
+ *
+ * Generalización de la función matchesCountInSecretText
+ */
+
+void main() {
+
+    // Carácter que indica que una letra aún no ha sido descubierta
+    final char MASKED_CHAR = '#';
+
+    // Carácter que indica que una letra ha sido descubierta
+    final char CLEAR_CHAR = ' ';
+
+    // Carácter para sustituir por cada letra que aún no ha sido descubierta
+    final char SUBSTITUTION_CHAR = '_';
+
+    // Iniciar número de vidas
+    int lives = 5;
+
+    // Inicializar letras no encontradas
+    String notInSecretTextLetters = "";
+
+    // Inicializar letras usadas durante la partida
+    String usedLetters = "";
+
+    // Inicializar si la frase secreta ha sido adivinada
+    boolean isSecretTextGuessed = false;
+
+    // Pedir frase secreta al administrador
+    final String secretText = IO.readln("📜 Dime la frase secreta a adivinar: ");
+
+    // Inicializar la máscara
+    String mask = createMask(secretText, CLEAR_CHAR, MASKED_CHAR);
+
+    // Imprimir la frase enmascarada (con espacios intermedios) #1
+    printMaskedText(secretText, mask, MASKED_CHAR, SUBSTITUTION_CHAR, true);
+
+    // Bucle principal del juego
+    do {
+        // Pedir una letra al jugador
+        String input = IO.readln("🔤 Dime una letra: ");
+        char letter = Character.toLowerCase(input.charAt(0));
+
+        // Comprobar si la letra ya ha sido usada o no
+        boolean isLetterUsed = checkLetterUsed(usedLetters, letter);
+
+
+        // Si la letra ya se ha dicho anteriormente
+        if (isLetterUsed) {
+
+            // Imprimir que ya ha sido usada anteriormente
+            IO.println("❗La letra '" + letter + "' ya ha sido usada!");
+
+            // Restar una vida al jugador
+            lives--;
+
+            // Imprimir que el jugador ha pedido una vida
+            IO.println("🛟 Pierdes una vida!");
+
+            // Sí se han acabado las vidas del jugador terminar el juego
+            if (lives == 0) break;
+
+
+        } else { // Si la letra no ha sido usada aún
+
+            // Añadir la letra a la lista de letras usadas
+            usedLetters += letter;
+
+            // Buscar la letra en la frase secreta
+            // contar cuantas coincidencias
+            int matchCount = matchesCountInSecretText(secretText, letter);
+
+            // Si no se ha encontrado la letra en la frase secreta ni una vez
+            if (matchCount == 0) {
+
+                // Imprimir que no se ha encontrado la letra en la frase secreta
+                IO.println("❌ No se ha encontrado la letra '" + letter + "' " +
+                        "en la frase secreta");
+
+                // Añadir la letra
+                // a la lista de letras no encontradas en la frase secreta
+                notInSecretTextLetters += letter;
+
+                // quitar una vida al jugador
+                lives--;
+
+                // Imprimir que el jugador ha pedido una vida
+                IO.println("👋🏼 Pierdes una vida!");
+
+                // Sí se han acabado las vidas del jugador terminar el juego
+                if (lives == 0) continue;
+
+            } else { // Sí se ha encontrado la letra al menos una vez
+
+                //Imprimir cuantas veces se ha encontrado la letra
+                IO.println("👀 Se ha" + (matchCount > 1 ? "n" : "") +
+                        " encontrado " +
+                        (matchCount > 1 ? matchCount : "una") + " " +
+                        Character.toUpperCase(letter) + (matchCount > 1 ? "'s" : ""));
+
+                // Actualizar la máscara
+                mask = updateMask(mask, secretText, letter, CLEAR_CHAR);
+
+
+                // Comprobar si ha adivinado la frase completa y actualizar
+                boolean maskCleared = checkMaskCleared(mask, MASKED_CHAR);
+
+                // La frase ha sido adivinada si la mascara está totalmente despejada
+                isSecretTextGuessed = maskCleared;
+            }
+
+        }
+
+        // Imprimir la frase enmascarada (con espacios intermedios) #2
+        printMaskedText(secretText, mask, MASKED_CHAR, SUBSTITUTION_CHAR, true);
+
+        // Si la frase ha sido adivinada, terminar
+        if (isSecretTextGuessed) break; // termina el juego directamente
+
+        // Imprimir letras que no están en la frase secreta
+        printNotInSecretTextLetters(notInSecretTextLetters);
+
+        // Imprimir vidas restantes
+        IO.println("💗 Te queda" + (lives > 1 ? "n " : " ") + lives +
+                " vida" + (lives > 1 ? "s" : ""));
+
+
+    } while (lives > 0); // mientras el juego no tenga que finalizar
+
+    // Fin del juego
+
+    // Si el jugador ha descubierto la frase imprimir mensaje de ganador
+    if (isSecretTextGuessed) {
+        // Imprimir que el jugador ha adivinado la frase secreta
+        IO.println("🎉 Has descubierto la frase secreta!!!");
+    }
+
+    // Imprimir que has perdido si se te acabaron las vidas
+    if (lives == 0) IO.println("💀 Se te acabaron las vidas");
+}
+
+
+int matchesCount(String text, char letter, boolean caseSensitive) {
+    int matchCount = 0;
+    for (int i = 0; i < text.length(); i++) {
+        char current = text.charAt(i);
+        current = caseSensitive ? current : Character.toLowerCase(current);
+        if (current == letter) matchCount++;
+    }
+    return matchCount;
+}
+
+
+int matchesCountInSecretText(String secretText, char letter) {
+    return matchesCount(secretText, letter, false);
+}
+
+
+// --------------------------------------------------------------------------------
+
+String createMaskConcatImpl(String secretText, char CLEAR_CHAR, char MASKED_CHAR) {
+    String mask = "";
+    for (int i = 0; i < secretText.length(); i++) {
+        mask += secretText.charAt(i) == ' ' ? CLEAR_CHAR : MASKED_CHAR;
+    }
+    return mask;
+}
+
+String createMaskConcatStringBuilderImpl(String secretText, char CLEAR_CHAR, char MASKED_CHAR) {
+    StringBuilder mask = new StringBuilder();
+    for (int i = 0; i < secretText.length(); i++) {
+        mask.append(secretText.charAt(i) == ' ' ? CLEAR_CHAR : MASKED_CHAR);
+    }
+    return mask.toString();
+}
+
+
+/**
+ * Crear la máscara asociada a la frase secreta
+ * @param secretText
+ * @param CLEAR_CHAR
+ * @param MASKED_CHAR
+ * @return
+ */
+@NotNull
+String createMask(String secretText, char CLEAR_CHAR, char MASKED_CHAR) {
+    return createMaskConcatStringBuilderImpl(secretText, CLEAR_CHAR, MASKED_CHAR);
+}
+
+
+// ---------------------------------------------------------------------------------
+
+String updateMaskConcatImpl(String mask, String secretText, char letter, char CLEAR_CHAR) {
+    String newMask = "";
+    for (int i = 0; i < secretText.length(); i++) {
+        char current = Character.toLowerCase(secretText.charAt(i));
+        // Descubrir la letra en la máscara
+        // Sustituir el '#' por el ' '
+        // si la letra se encuentra en esa posición en la palabra
+        if (current == letter) newMask += CLEAR_CHAR;
+        else newMask += mask.charAt(i);
+    }
+    return newMask;
+}
+
+
+String updateMaskStringBuilderImpl(String mask, String secretText, char letter, char CLEAR_CHAR) {
+    StringBuilder newMask = new StringBuilder();
+    for (int i = 0; i < secretText.length(); i++) {
+        char current = Character.toLowerCase(secretText.charAt(i));
+        // Descubrir la letra en la máscara
+        // Sustituir el '#' por el ' '
+        // si la letra se encuentra en esa posición en la palabra
+        if (current == letter) newMask.append(CLEAR_CHAR);
+        else newMask.append(mask.charAt(i));
+    }
+    return newMask.toString();
+}
+
+
+/**
+ * Actualizar la máscara desvelando la letra en las posiciones en las que
+ * la letra se encuentra en la palabra secreta
+ * @param mask
+ * @param secretText
+ * @param letter
+ * @param CLEAR_CHAR
+ * @return
+ */
+@NotNull
+String updateMask(String mask, String secretText, char letter, char CLEAR_CHAR) {
+    return updateMaskStringBuilderImpl(mask, secretText, letter, CLEAR_CHAR);
+}
+
+
+// ---------------------- PRINT CHARACTERS -----------------------------------------
+
+/**
+ * Función de utilidad genérica para imprimir los caracteres de un String
+ * separados entre sí por el separador
+ * (Esta versión lo hace mediante llamadas sucesivas a la IO
+ * llamando a IO.print carácter a carácter)
+ * @param text
+ * @param separator
+ */
+void printCharactersIOImpl(String text, String separator) {
+    for (int i = 0; i < text.length(); i++) {
+        if (i != 0) IO.print(separator);
+        IO.print(text.charAt(i));
+    }
+    IO.println();
+}
+
+/**
+ * Función de utilidad genérica para imprimir los caracteres de un String
+ * separados entre sí por el separador
+ * (sola una llamada final al método de I/O println)
+ * Se usa la concatenación de cadenas
+ * @param text
+ * @param separator
+ */
+void printCharactersConcatImpl(String text, String separator) {
+    String result = "";
+    for (int i = 0; i < text.length(); i++) {
+        if (i != 0) result += separator;
+        result += text.charAt(i);
+    }
+    IO.println(result);
+}
+
+
+
+// -------------------- CONTAINS -----------------------------------------
+
+
+boolean containsContinueImpl(String text, char letter) {
+    boolean found = false;
+    for (int i = 0; i < text.length(); i++) {
+        if (letter != text.charAt(i)) continue;
+        found = true;
+        break;
+    }
+    return found;
+}
+
+boolean containsBreakImpl(String text, char letter) {
+    boolean found = false;
+    for (int i = 0; i < text.length(); i++) {
+        if (letter == text.charAt(i)) {
+            found = true;
+            break;
+        }
+    }
+    return found;
+}
+
+boolean containsReturnImpl(String text, char letter) {
+    for (int i = 0; i < text.length(); i++) {
+        if (letter == text.charAt(i)) return true;
+    }
+    return false;
+}
+
+/**
+ * Busca el carácter letter en la String text
+ * y devuelve true si al menos encuentra una vez el carácter
+ * @param text
+ * @param letter
+ * @return
+ */
+boolean contains(String text, char letter) {
+    return containsReturnImpl(text, letter);
+}
+
+
+/**
+ * Comprueba si el carácter letter está en la String usedLetters
+ * porque ya ha sido utilizado por el jugador anteriormente
+ * @param usedLetters contiene las letras ya utilizadas
+ * @param letter letra a comprobar si esta en usedLetters
+ * @return si está o no la letra
+ */
+boolean checkLetterUsed(String usedLetters, char letter) {
+    return contains(usedLetters, letter);
+}
+
+
+/**
+ * Comprobar si la máscara está totalmente despejada
+ * @param mask máscara a comprobar
+ * @param MASKED_CHAR carácter con función de marcado de caracteres enmascarados
+ * @return si la máscara está totalmente despejada
+ */
+boolean checkMaskCleared(String mask, char MASKED_CHAR) {
+    return !contains(mask, MASKED_CHAR);
+}
+
+//---------------------------------------------------------------------------------
+
+/**
+ * Función de utilidad genérica para imprimir los caracteres de un String
+ * separados entre sí por el separador
+ * (sola una llamada final al método de I/O println)
+ * Y optimizada por usar StringBuilder
+ * @param text
+ * @param separator
+ */
+void printCharactersStringBuilderImpl(String text, String separator) {
+    StringBuilder result = new StringBuilder();
+    for (int i = 0; i < text.length(); i++) {
+        if (i != 0) result.append(separator);
+        result.append(text.charAt(i));
+    }
+    IO.println(result.toString());
+}
+
+/**
+ * Función de utilidad genérica para imprimir los caracteres de un String
+ * separados entre sí por el separador
+ * @param text texto a imprimir
+ * @param separator texto usado como separador de caracteres del texto
+ */
+void printCharacters(String text, String separator) {
+    printCharactersStringBuilderImpl(text, separator);
+}
+
+
+/**
+ * Imprime la frase contenida en text de forma enmascarada utilizando la máscara
+ * y los caracteres de sustitución y de enmascaramiento
+ *
+ * @param text              texto a enmascarar
+ * @param mask              máscara de enmascaramiento
+ * @param MASKED_CHAR       carácter de enmascaramiento
+ * @param SUBSTITUTION_CHAR carácter de sustitución
+ * @param spaced            flag que indica si se deben intercalar espacios entre letras
+ */
+void printMaskedText(
+        String text, String mask, char MASKED_CHAR, char SUBSTITUTION_CHAR, boolean spaced) {
+    IO.print("💭️ ");
+
+    String maskedText = "";
+    for (int i = 0; i < text.length(); i++) {
+        char current = text.charAt(i);
+        maskedText += mask.charAt(i) == MASKED_CHAR ? SUBSTITUTION_CHAR : current;
+    }
+
+    if (!spaced) {
+        IO.println(maskedText);
+        //result = result.replace("", " ");
+    } else {
+        printCharacters(maskedText, " ");
+    }
+}
+
+
+
+/**
+ * Imprime las letras que no están en la frase secreta
+ * y han sido utilizadas por el jugador
+ * @param notInSecretTextLetters
+ */
+void printNotInSecretTextLetters(String notInSecretTextLetters) {
+    IO.print("🔠 Letras que no están: ");
+    printCharacters(notInSecretTextLetters.toUpperCase(), ", ");
+}

@@ -4,6 +4,9 @@
  * Usando la función charAt de los String
  * <p>
  * Diseño top-down
+ *
+ * Extrae tareas a funciones que reciben los datos mediante parámetros.
+ * El estado principal sigue coordinándose desde `main`.
  */
 
 void main() {
